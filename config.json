@@ -1,0 +1,13 @@
+{
+    "version" : "7.2",
+
+    "sql_file"  : "",
+
+    "files"     :
+    [
+        {
+            "name": "Modules",
+            "base_directory": "Modules"
+        }
+    ]
+}

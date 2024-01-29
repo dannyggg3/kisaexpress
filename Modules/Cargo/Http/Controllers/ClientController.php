@@ -37,7 +37,7 @@ class ClientController extends Controller
     {
         $this->aclRepo = $aclRepository;
         // check on permissions
-        $this->middleware('user_role:1|0|3')->only('index','clientsReport');
+        $this->middleware('user_role:1|0|3')->only('index', 'clientsReport');
         $this->middleware('user_role:1|0|3|4')->only('show');
         $this->middleware('user_role:1|0|3')->only('create', 'store');
         $this->middleware('user_role:1|0|3')->only('edit');
@@ -64,10 +64,11 @@ class ClientController extends Controller
         $data_with = [];
         $share_data = array_merge(get_class_vars(ClientsDataTable::class), $data_with);
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return $dataTable->render('cargo::'.$adminTheme.'.pages.clients.index', $share_data);
+        return $dataTable->render('cargo::' . $adminTheme . '.pages.clients.index', $share_data);
     }
 
-    public function newAddress() {
+    public function newAddress()
+    {
 
         breadcrumb([
             [
@@ -79,17 +80,17 @@ class ClientController extends Controller
             ],
         ]);
 
-        if(auth()->user()->role == 3){
-            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
-        }else{
-            $branches = Branch::where('is_archived',0)->get();
+        if (auth()->user()->role == 3) {
+            $branches = Branch::where('is_archived', 0)->where('user_id', auth()->user()->id)->get();
+        } else {
+            $branches = Branch::where('is_archived', 0)->get();
         }
 
         $client = Client::where('user_id', auth()->user()->id)->first();
 
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
-        return view('cargo::'.$adminTheme.'.pages.clients.create_add_address')->with(['client'=>$client ,'branches'=>$branches]);
+        $branches = Branch::where('is_archived', 0)->where('user_id', auth()->user()->id)->get();
+        return view('cargo::' . $adminTheme . '.pages.clients.create_add_address')->with(['client' => $client, 'branches' => $branches]);
     }
 
     /**
@@ -111,13 +112,13 @@ class ClientController extends Controller
                 'name' => __('cargo::view.add_client'),
             ],
         ]);
-        if(auth()->user()->role == 3){
-            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
-        }else{
-            $branches = Branch::where('is_archived',0)->get();
+        if (auth()->user()->role == 3) {
+            $branches = Branch::where('is_archived', 0)->where('user_id', auth()->user()->id)->get();
+        } else {
+            $branches = Branch::where('is_archived', 0)->get();
         }
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return view('cargo::'.$adminTheme.'.pages.clients.create')->with(['branches' => $branches]);
+        return view('cargo::' . $adminTheme . '.pages.clients.create')->with(['branches' => $branches]);
     }
 
     /**
@@ -127,15 +128,32 @@ class ClientController extends Controller
      */
     public function store(ClientRequest $request)
     {
-        $data = $request->only(['def_mile_cost','def_return_mile_cost','def_mile_cost_gram','def_return_mile_cost_gram','def_return_cost_gram','def_insurance_gram','def_tax_gram','def_shipping_cost_gram','def_return_cost','def_insurance','def_tax','def_shipping_cost','supply_cost','pickup_cost','how_know_us','follow_up_mobile','follow_up_country_code' , 'follow_up_name','name', 'email', 'password', 'responsible_mobile', 'country_code' ,'responsible_name','national_id','branch_id','address']);
+        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us', 'follow_up_mobile', 'follow_up_country_code', 'follow_up_name', 'name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id', 'address']);
 
-        $Userdata['name']     = $data['name'];
-        $Userdata['email']    = $data['email'];
-        $Userdata['password'] = $data['password'];
+
+
+        //genera un email
+
+        $emailGen = str_replace(' ', '', $data['name']);
+        $emailGen = strtolower($emailGen);
+
+        //genera un numero aleatorio
+        $$emailGen = $emailGen .  rand(5, 99999);
+        $emailGen = $emailGen . '@kisaexpress.com';
+
+
+        $Userdata['email']    = $emailGen;
+        $Userdata['password'] = '123456';
         $Userdata['role']     = 4;
+        $Userdata['name']     =$data['name'] ;
+
+
+        $data['password']='123456';
+        $data['email']=$emailGen;
+
         $userRegistrationHelper = new UserRegistrationHelper();
-		$response = $userRegistrationHelper->NewUser($Userdata);
-        if(!$response['success']){
+        $response = $userRegistrationHelper->NewUser($Userdata);
+        if (!$response['success']) {
             throw new \Exception($response['error_msg']);
         }
 
@@ -147,11 +165,11 @@ class ClientController extends Controller
 
         $client = new Client();
         $client->fill($data);
-        if (!$client->save()){
+        if (!$client->save()) {
             throw new \Exception();
         }
         $client->code = $client->id;
-        if (!$client->save()){
+        if (!$client->save()) {
             throw new \Exception();
         }
 
@@ -163,7 +181,7 @@ class ClientController extends Controller
 
                     $client_package->client_id    = $client->id;
                     $client_package->package_id   = $package;
-                    $client_package->name = Package::select('name')->where('id',$package)->first();
+                    $client_package->name = Package::select('name')->where('id', $package)->first();
                     $client_package->name = $client_package->name->name;
                     $client_package->cost = $request->package_extra[$key];
 
@@ -174,11 +192,10 @@ class ClientController extends Controller
             }
         }
 
-        if (isset($request->address) && !empty($request->address) ) {
+        if (isset($request->address) && !empty($request->address)) {
             foreach ($request->address as $address) {
 
-                if(isset($address['address']) && $address['address'] != null )
-                {
+                if (isset($address['address']) && $address['address'] != null) {
                     $client_address = new ClientAddress();
                     $client_address->fill($address);
                     $client_address->client_id = $client->id;
@@ -193,20 +210,19 @@ class ClientController extends Controller
         $client->addFromMediaLibraryRequest($request->image)->toMediaCollection('avatar');
         event(new AddClient($client));
         return redirect()->route('clients.index')->with(['message_alert' => __('cargo::messages.created')]);
-
     }
 
     public function register()
     {
-        $branches = Branch::where('is_archived',0)->get();
+        $branches = Branch::where('is_archived', 0)->get();
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return view('cargo::'.$adminTheme.'.pages.clients.register')->with(['branches' => $branches]);
+        return view('cargo::' . $adminTheme . '.pages.clients.register')->with(['branches' => $branches]);
     }
 
-    public function registerStore(Request $request , $calc = false)
+    public function registerStore(Request $request, $calc = false)
     {
         $countryCodeReq = 'required';
-        if($calc){
+        if ($calc) {
             $countryCodeReq = 'nullable';
         }
 
@@ -222,7 +238,7 @@ class ClientController extends Controller
             'terms_conditions' => 'required',
         ]);
 
-        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code' , 'responsible_name','national_id','branch_id']);
+        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id']);
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];
@@ -230,8 +246,8 @@ class ClientController extends Controller
         $Userdata['role']     = 4;
 
         $userRegistrationHelper = new UserRegistrationHelper();
-		$response = $userRegistrationHelper->NewUser($Userdata);
-        if(!$response['success']){
+        $response = $userRegistrationHelper->NewUser($Userdata);
+        if (!$response['success']) {
             throw new \Exception($response['error_msg']);
         }
 
@@ -243,18 +259,17 @@ class ClientController extends Controller
 
         $client = new Client();
         $client->fill($data);
-        if (!$client->save()){
+        if (!$client->save()) {
             throw new \Exception();
         }
         $client->code = $client->id;
-        if (!$client->save()){
+        if (!$client->save()) {
             throw new \Exception();
         }
         event(new AddClient($client));
         Auth::loginUsingId($client->user_id);
 
-        if($calc)
-        {
+        if ($calc) {
             return $client;
         }
 
@@ -279,7 +294,8 @@ class ClientController extends Controller
         ]);
         $user = Client::findOrFail($id);
         $shipments = Shipment::where('client_id', $id)->count();
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.clients.show')->with(['model' => $user, 'shipments' => $shipments]);
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.pages.clients.show')->with(['model' => $user, 'shipments' => $shipments]);
     }
 
     /**
@@ -299,14 +315,15 @@ class ClientController extends Controller
             ],
         ]);
 
-        if(auth()->user()->role == 3){
-            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
-        }else{
-            $branches = Branch::where('is_archived',0)->get();
+        if (auth()->user()->role == 3) {
+            $branches = Branch::where('is_archived', 0)->where('user_id', auth()->user()->id)->get();
+        } else {
+            $branches = Branch::where('is_archived', 0)->get();
         }
         $client = Client::findOrFail($id);
         $packages = $client->packages;
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.clients.edit')->with(['model' => $client, 'branches' => $branches, 'packages' => $packages]);
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.pages.clients.edit')->with(['model' => $client, 'branches' => $branches, 'packages' => $packages]);
     }
 
     public  function profile($id)
@@ -321,17 +338,17 @@ class ClientController extends Controller
             ],
         ]);
 
-        if(auth()->user()->role == 3){
-            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
-        }else{
-            $branches = Branch::where('is_archived',0)->get();
+        if (auth()->user()->role == 3) {
+            $branches = Branch::where('is_archived', 0)->where('user_id', auth()->user()->id)->get();
+        } else {
+            $branches = Branch::where('is_archived', 0)->get();
         }
 
 
         $client = Client::findOrFail($id);
         $packages = $client->packages;
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.clients.edit-profile')->with(['model' => $client, 'branches' => $branches, 'packages' => $packages]);
-
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.pages.clients.edit-profile')->with(['model' => $client, 'branches' => $branches, 'packages' => $packages]);
     }
 
 
@@ -349,17 +366,16 @@ class ClientController extends Controller
                 'path' => fr_route('admin.dashboard')
             ],
             [
-                'name' =>  __('cargo::view.manage_address') ,
+                'name' =>  __('cargo::view.manage_address'),
             ],
         ]);
         $client = Client::where('user_id', auth()->user()->id)->first();
-        $client_addresses = ClientAddress::where('client_id',$client->id)->get();
+        $client_addresses = ClientAddress::where('client_id', $client->id)->get();
 
-        $data_with = ['client_addresses'=> $client_addresses,'model'=>$client];
+        $data_with = ['client_addresses' => $client_addresses, 'model' => $client];
         $share_data = array_merge(get_class_vars(ClientAddressDataTable::class), $data_with);
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return $dataTable->render('cargo::'.$adminTheme.'.pages.clients.manage_address' , $share_data);
-
+        return $dataTable->render('cargo::' . $adminTheme . '.pages.clients.manage_address', $share_data);
     }
 
     /**
@@ -367,10 +383,11 @@ class ClientController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public  function manageAddressUpdata(Request $request) {
+    public  function manageAddressUpdata(Request $request)
+    {
 
-        ClientAddress::where('client_id',$request->client_id)->update(['is_default'=>0]);
-        ClientAddress::where('id', $request->address_id )->update(['is_default'=>1]);
+        ClientAddress::where('client_id', $request->client_id)->update(['is_default' => 0]);
+        ClientAddress::where('id', $request->address_id)->update(['is_default' => 1]);
 
 
         return redirect()->route('clients.manage-address')->with(['message_alert' => __('cargo::messages.update')]);
@@ -390,14 +407,14 @@ class ClientController extends Controller
 
         $client = Client::findOrFail($id);
 
-        $data = $request->only(['def_mile_cost','def_return_mile_cost','def_mile_cost_gram','def_return_mile_cost_gram','def_return_cost_gram','def_insurance_gram','def_tax_gram','def_shipping_cost_gram','def_return_cost','def_insurance','def_tax','def_shipping_cost','supply_cost','pickup_cost','how_know_us','follow_up_mobile','follow_up_country_code' , 'follow_up_name','name', 'email', 'password', 'responsible_mobile','country_code' ,'responsible_name','national_id','branch_id','address']);
+        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us', 'follow_up_mobile', 'follow_up_country_code', 'follow_up_name', 'name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id', 'address']);
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];
         $Userdata['password'] = $data['password'];
         $userRegistrationHelper = new UserRegistrationHelper($client->user_id);
-		$response = $userRegistrationHelper->NewUser($Userdata);
-        if(!$response['success']){
+        $response = $userRegistrationHelper->NewUser($Userdata);
+        if (!$response['success']) {
             throw new \Exception($response['error_msg']);
         }
 
@@ -406,21 +423,21 @@ class ClientController extends Controller
         unset($data['address']);
 
         $client->fill($data);
-        if (!$client->save()){
+        if (!$client->save()) {
             throw new \Exception();
         }
 
         if (isset($request->package_id)) {
             if (!empty($request->package_id)) {
                 foreach ($request->package_id as $key => $package) {
-                    $client_package = ClientPackage::where('client_id',$client->id)->where('package_id' , $package)->first();
-                    if($client_package){
+                    $client_package = ClientPackage::where('client_id', $client->id)->where('package_id', $package)->first();
+                    if ($client_package) {
                         $client_package->cost = $request->package_extra[$key];
-                    }else{
+                    } else {
                         $client_package = new ClientPackage();
                         $client_package->client_id    = $client->id;
                         $client_package->package_id   = $package;
-                        $client_package->name = Package::select('name')->where('id',$package)->first();
+                        $client_package->name = Package::select('name')->where('id', $package)->first();
                         $client_package->name = $client_package->name->name;
                         $client_package->cost = $request->package_extra[$key];
                     }
@@ -431,19 +448,18 @@ class ClientController extends Controller
             }
         }
 
-        $client_addresses = ClientAddress::where('client_id',$client->id)->get();
-        if (isset($request->address) && !empty($request->address) ) {
+        $client_addresses = ClientAddress::where('client_id', $client->id)->get();
+        if (isset($request->address) && !empty($request->address)) {
 
-            
-            if (!is_array($request->address)){
+
+            if (!is_array($request->address)) {
                 $address = $request->address;
                 $request->address = array($address);
             }
 
             foreach ($request->address as $address) {
 
-                if(isset($address['address']) && $address['address'] != null )
-                {
+                if (isset($address['address']) && $address['address'] != null) {
                     $client_address = new ClientAddress();
                     $client_address->fill($address);
                     $client_address->client_id = $client->id;
@@ -468,13 +484,16 @@ class ClientController extends Controller
     }
 
 
-    public function newAddressStore(ClientAddressRequest $request) {
+    public function newAddressStore(ClientAddressRequest $request)
+    {
 
         foreach ($request->address as $key => $item) {
-            $new_item = new ClientAddress ;
+            $new_item = new ClientAddress;
             $new_item->client_id = $request->client_id;
             $new_item = $new_item->fill($item);
-            if(!$new_item->save()) { throw new \Exception(); }
+            if (!$new_item->save()) {
+                throw new \Exception();
+            }
         }
 
 
@@ -482,7 +501,7 @@ class ClientController extends Controller
         return redirect()->route('clients.manage-address')->with(['message_alert' => __('cargo::messages.saved')]);
     }
 
-    public function addNewAddress(Request  $request , $calc = false , $return_view = false)
+    public function addNewAddress(Request  $request, $calc = false, $return_view = false)
     {
         $client_address = new ClientAddress();
         $client_address->client_id                 = $request->client_id;
@@ -490,13 +509,13 @@ class ClientController extends Controller
         $client_address->country_id                = $request->country;
         $client_address->state_id                  = $request->state;
 
-        if(isset($request->area)){
+        if (isset($request->area)) {
             $client_address->area_id               = $request->area;
         }
 
         $googleSettings = resolve(\app\Models\GoogleSettings::class)->toArray();
         $googleMap = json_decode($googleSettings['google_map'], true);
-        if($googleMap){
+        if ($googleMap) {
             $client_address->client_street_address_map = $request->client_street_address_map ?? '';
             $client_address->client_lat                = $request->client_lat ?? '';
             $client_address->client_lng                = $request->client_lng ?? '';
@@ -507,19 +526,17 @@ class ClientController extends Controller
             throw new \Exception();
         }
 
-        if($calc)
-        {
+        if ($calc) {
             return $client_address;
         }
 
         $client_id  = $request->client_id;
 
-        if($return_view)
-        {
-            $addresses = ClientAddress::where('client_id', $client_id)->where('is_archived',0)->orderBy('id','DESC')->paginate(15);
+        if ($return_view) {
+            $addresses = ClientAddress::where('client_id', $client_id)->where('is_archived', 0)->orderBy('id', 'DESC')->paginate(15);
             return $addresses;
         }
-        $addresses = ClientAddress::where('client_id', $client_id)->where('is_archived',0)->get();
+        $addresses = ClientAddress::where('client_id', $client_id)->where('is_archived', 0)->get();
         return response()->json($addresses);
     }
 
@@ -535,7 +552,7 @@ class ClientController extends Controller
         }
 
         $client = Client::findOrFail($id);
-        $client_addresses = ClientAddress::where('client_id',$client->id)->get();
+        $client_addresses = ClientAddress::where('client_id', $client->id)->get();
         $client_addresses->each->delete();
         User::destroy($client->user_id);
         Client::destroy($id);
@@ -552,7 +569,7 @@ class ClientController extends Controller
     {
         try {
             $Client_address = ClientAddress::find($id);
-            if (!$Client_address){
+            if (!$Client_address) {
                 return redirect()->route('clients.manage-address')->with(['message_alert' => __('cargo::messages.multi_deleted_failed')]);
             }
             $Client_address->delete();
@@ -568,7 +585,8 @@ class ClientController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function addressEdit($id){
+    public function addressEdit($id)
+    {
 
         breadcrumb([
             [
@@ -587,20 +605,19 @@ class ClientController extends Controller
             return redirect()->route('clients.manage-address')->with(['message_alert' => __('cargo::messages.multi_deleted_failed')]);
 
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return view('cargo::'.$adminTheme.'.pages.clients.edit_address')->with(['model'=>$model , 'client'=>$client]);
-
+        return view('cargo::' . $adminTheme . '.pages.clients.edit_address')->with(['model' => $model, 'client' => $client]);
     }
 
 
-    public function addressUpdata(Request $request) {
+    public function addressUpdata(Request $request)
+    {
 
         $data = $request->except('_token', 'id');
         ClientAddress::where('id', $request->id)
-        ->update(
-            $data
-        );
+            ->update(
+                $data
+            );
         return redirect()->route('clients.manage-address')->with(['message_alert' => __('cargo::messages.update')]);
-
     }
 
 
@@ -616,9 +633,9 @@ class ClientController extends Controller
         }
 
         $ids = $request->ids;
-        $clients_user_ids = Client::whereIn('id',$ids)->pluck('user_id');
-        foreach($ids as $id){
-            $client_addresses = ClientAddress::where('client_id',$id)->get();
+        $clients_user_ids = Client::whereIn('id', $ids)->pluck('user_id');
+        foreach ($ids as $id) {
+            $client_addresses = ClientAddress::where('client_id', $id)->get();
             $client_addresses->each->delete();
         }
         User::destroy($clients_user_ids);
@@ -628,7 +645,7 @@ class ClientController extends Controller
 
     public function addNewAddressAPI(Request $request)
     {
-        try{
+        try {
             $request->validate([
                 'client_id' => 'required',
                 'address'   => 'required',
@@ -640,23 +657,23 @@ class ClientController extends Controller
             $apihelper = new ApiHelper();
             $user = $apihelper->checkUser($request);
 
-            if($user){
+            if ($user) {
                 $addresses = $this->addNewAddress($request);
                 return $addresses;
-            }else{
+            } else {
                 return response()->json(['message' => 'Not Authorized']);
             }
-        }catch(\Exception $e){
-			DB::rollback();
-			print_r($e->getMessage());
-			exit;
-		}
+        } catch (\Exception $e) {
+            DB::rollback();
+            print_r($e->getMessage());
+            exit;
+        }
     }
 
     public function getAddresses(Request $request)
     {
-        try{
-            if($request->is('api/*')){
+        try {
+            if ($request->is('api/*')) {
 
                 $apihelper = new ApiHelper();
                 $user = $apihelper->checkUser($request);
@@ -665,22 +682,21 @@ class ClientController extends Controller
                     'client_id' => 'required',
                 ]);
 
-                if($user){
+                if ($user) {
                     $addresses = ClientAddress::where('client_id', $request->client_id)->get();
                     return response()->json($addresses);
-                }else{
+                } else {
                     return response()->json(['message' => 'Not Authorized']);
                 }
-
-            }else {
-                $addresses = ClientAddress::where('client_id', Auth::user()->userClient->client_id)->where('is_archived',0)->orderBy('id','DESC')->paginate(15);
-                return view('backend.clients.index-addresses',compact(['addresses']));
+            } else {
+                $addresses = ClientAddress::where('client_id', Auth::user()->userClient->client_id)->where('is_archived', 0)->orderBy('id', 'DESC')->paginate(15);
+                return view('backend.clients.index-addresses', compact(['addresses']));
             }
-        }catch(\Exception $e){
-			DB::rollback();
-			print_r($e->getMessage());
-			exit;
-		}
+        } catch (\Exception $e) {
+            DB::rollback();
+            print_r($e->getMessage());
+            exit;
+        }
     }
 
     public function clientsReport(ClientsDataTable $dataTable)
@@ -697,7 +713,7 @@ class ClientController extends Controller
         $data_with = [];
         $share_data = array_merge(get_class_vars(ClientsDataTable::class), $data_with);
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return $dataTable->render('cargo::'.$adminTheme.'.pages.clients.report', $share_data);
+        return $dataTable->render('cargo::' . $adminTheme . '.pages.clients.report', $share_data);
     }
 
     public function getOneAddress(Request $request)

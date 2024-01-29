@@ -42,7 +42,7 @@ class PackageController extends Controller
         $data_with = [];
         $share_data = array_merge(get_class_vars(PackagesDataTable::class), $data_with);
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return $dataTable->render('cargo::'.$adminTheme.'.pages.packages.index', $share_data);
+        return $dataTable->render('cargo::' . $adminTheme . '.pages.packages.index', $share_data);
     }
 
     /**
@@ -64,7 +64,8 @@ class PackageController extends Controller
                 'name' => __('cargo::view.packages'),
             ]
         ]);
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.packages.create');
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.pages.packages.create');
     }
 
     /**
@@ -74,16 +75,16 @@ class PackageController extends Controller
      */
     public function store(PackageRequest $request)
     {
-        
-        $data = $request->only(['name','cost']);
+
+        $data = $request->only(['name', 'cost', 'min_pound', 'guide_cut', 'iva_por', 'seguro_por', 'cargo_domicilio_fijo', 'impuestos_fijos', 'otros_cargos', 'descuento_por']);
         $data['name'] = json_encode($request->name);
         $package = Package::create($data);
-        
+
         $clients = Client::all();
         $client_packages = array();
-        foreach($clients as $client){
+        foreach ($clients as $client) {
 
-            $new_client_package  = array('client_id'=> $client->id, 'package_id'=> $package->id, 'name'=> $data['name']);
+            $new_client_package  = array('client_id' => $client->id, 'package_id' => $package->id, 'name' => $data['name']);
             array_push($client_packages, $new_client_package);
         }
         ClientPackage::insert($client_packages);
@@ -97,7 +98,8 @@ class PackageController extends Controller
      */
     public function show($id)
     {
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.show');
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.show');
     }
 
     /**
@@ -117,7 +119,8 @@ class PackageController extends Controller
             ],
         ]);
         $package = Package::findOrFail($id);
-        $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.packages.edit')->with(['model' => $package]);
+        $adminTheme = env('ADMIN_THEME', 'adminLte');
+        return view('cargo::' . $adminTheme . '.pages.packages.edit')->with(['model' => $package]);
     }
 
     /**
@@ -133,7 +136,7 @@ class PackageController extends Controller
         }
 
         $package = Package::findOrFail($id);
-        $data = $request->only(['name','cost']);
+        $data = $request->only(['name', 'cost', 'min_pound', 'guide_cut', 'iva_por', 'seguro_por', 'cargo_domicilio_fijo', 'impuestos_fijos', 'otros_cargos', 'descuento_por']);
         $data['name'] = json_encode($request->name);
         $package->update($data);
         return redirect()->route('packages.index')->with(['message_alert' => __('cargo::messages.saved')]);
@@ -151,7 +154,7 @@ class PackageController extends Controller
         }
 
         Package::destroy($id);
-        ClientPackage::where('package_id',$id)->delete();
+        ClientPackage::where('package_id', $id)->delete();
         return response()->json(['message' => __('cargo::messages.deleted')]);
     }
 
@@ -169,7 +172,7 @@ class PackageController extends Controller
 
         $ids = $request->ids;
         Package::destroy($ids);
-        ClientPackage::whereIn('package_id',$ids)->delete();
+        ClientPackage::whereIn('package_id', $ids)->delete();
         return response()->json(['message' => __('cargo::messages.multi_deleted')]);
     }
 
@@ -183,5 +186,14 @@ class PackageController extends Controller
             $counter++;
         }
         return redirect()->back()->with(['message_alert' => __('cargo::messages.saved')]);
+    }
+
+
+    function getId()
+    {
+        $id = $_GET['id'];
+
+        $package = Package::findOrFail($id);
+        return response()->json($package);
     }
 }
