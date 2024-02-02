@@ -121,6 +121,9 @@
 @endif
 
 @if ($user_role == $auth_branch || $user_role == $auth_staff || $user_role == $auth_client)
+    @php
+        dd($user_role, $auth_branch, $auth_staff, $auth_client);
+    @endphp
     @if (Modules\Cargo\Entities\ShipmentSetting::getVal('def_shipping_cost') == null ||
             count($countries) == 0 ||
             Modules\Cargo\Entities\State::where('covered', 1)->count() == 0 ||
@@ -2416,11 +2419,11 @@
 
                 document.getElementById("total_final").value = total.toFixed(2);
 
-                document.getElementsByName("Shipment[amount_to_be_collected]")[0].value=total.toFixed(2);
+                document.getElementsByName("Shipment[amount_to_be_collected]")[0].value = total.toFixed(2);
 
             } catch (error) {
 
-             
+
 
                 document.getElementById("total_pagar").innerHTML = "0.00 $";
 
