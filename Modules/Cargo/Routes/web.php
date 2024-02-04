@@ -44,7 +44,7 @@ if (\Illuminate\Support\Facades\Schema::hasTable('translations') && check_module
                     ->name('register.request');
 
                 Route::get('/countries/ajax-get-states', 'CountryController@ajaxGetStates')->name('ajax.getStates');
-                Route::get('/countries/ajax-get-packages', 'CountryController@ajaxGetStates')->name('ajax.packages');
+                Route::get('/countries/ajax-get-packages', 'CountryController@ajaxGetPackages')->name('ajax.packages');
                 Route::get('/countries/ajax-get-areas', 'CountryController@ajaxGetAreas')->name('ajax.getAreas');
 
                 // Shipment Estimation Cost Route
@@ -335,7 +335,7 @@ if (\Illuminate\Support\Facades\Schema::hasTable('translations') && check_module
 
 
         Route::get('/countries/ajax-get-states', 'CountryController@ajaxGetStates')->name('ajax.getStates');
-        Route::get('/countries/ajax-get-packages', 'CountryController@ajaxGetStates')->name('ajax.packages');
+        Route::get('/countries/ajax-get-packages', 'CountryController@ajaxGetPackages')->name('ajax.packages');
         Route::get('/countries/ajax-get-areas', 'CountryController@ajaxGetAreas')->name('ajax.getAreas');
 
         // Shipment Estimation Cost Route

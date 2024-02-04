@@ -19,8 +19,10 @@
     $Recivers = Modules\Cargo\Entities\Receiver::where('is_archived', 0)->get();
     if ($user_role == $auth_branch) {
         $branches = Modules\Cargo\Entities\Branch::where('id', $userBranch->id)->get();
-        $clients = Modules\Cargo\Entities\Client::where('branch_id', $userBranch->id)->get();
-        $Recivers = Modules\Cargo\Entities\Receiver::where('branch_id', $userBranch->id)->get();
+        //$clients = Modules\Cargo\Entities\Client::where('branch_id', $userBranch->id)->get();
+        //$Recivers = Modules\Cargo\Entities\Receiver::where('branch_id', $userBranch->id)->get();
+        $clients = Modules\Cargo\Entities\Client::where('is_archived', 0)->get();
+        $Recivers = Modules\Cargo\Entities\Receiver::where('is_archived', 0)->get();
     } elseif (
         auth()
             ->user()
@@ -28,8 +30,10 @@
         $user_role == $auth_staff
     ) {
         $branches = Modules\Cargo\Entities\Branch::where('id', $userStaff->branch_id)->get();
-        $clients = Modules\Cargo\Entities\Client::where('branch_id', $userStaff->branch_id)->get();
-        $Recivers = Modules\Cargo\Entities\Receiver::where('branch_id', $userStaff->branch_id)->get();
+        //$clients = Modules\Cargo\Entities\Client::where('branch_id', $userStaff->branch_id)->get();
+        //$Recivers = Modules\Cargo\Entities\Receiver::where('branch_id', $userStaff->branch_id)->get();
+        $clients = Modules\Cargo\Entities\Client::where('is_archived', 0)->get();
+        $Recivers = Modules\Cargo\Entities\Receiver::where('is_archived', 0)->get();
     }
 
     $countries = Modules\Cargo\Entities\Country::where('covered', 1)->get();
