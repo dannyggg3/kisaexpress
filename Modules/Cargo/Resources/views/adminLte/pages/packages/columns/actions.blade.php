@@ -1,6 +1,16 @@
 @php
     $user_role = auth()->user()->role;
     $admin  = 1;
+    $userBranch = Modules\Cargo\Entities\Branch::where('user_id',auth()->user()->id)->first();
+        $branch_id= null;
+        if($userBranch){
+            $branch_id= $userBranch->id;
+        }else{
+        $userStaff  = Modules\Cargo\Entities\Staff::where('user_id',auth()->user()->id)->first();
+        if($userStaff){
+            $branch_id= $userStaff->branch_id;
+        }
+        }
 @endphp
 
 <!-- begin: Btn Edit Row -->
@@ -17,20 +27,23 @@
 
 <!-- begin: Btn Delete Row -->
 @if(auth()->user()->can('delete-packages') || $user_role == $admin )
-    <button
-        type="button"
-        data-action="{{ fr_route('packages.destroy', $model->id) }}"
-        data-callback="reload-table"
-        data-table-id="{{ isset($table_id) ? $table_id : '' }}"
-        data-model-name="{{ $model->name }}"
-        data-modal-message="@lang('view.modal_message_delete')"
-        data-modal-action="@lang('view.delete')"
-        data-time-alert="2000"
-        class="delete-row btn btn-sm btn-secondary btn-action-table btn-custom"
-        data-toggle="tooltip" title="{{ __('view.delete') }}"
-    >
-        <i class="fas fa-trash fa-fw"></i>
-    </button>
+    @if ($branch_id==null)
+        <button
+            type="button"
+            data-action="{{ fr_route('packages.destroy', $model->id) }}"
+            data-callback="reload-table"
+            data-table-id="{{ isset($table_id) ? $table_id : '' }}"
+            data-model-name="{{ $model->name }}"
+            data-modal-message="@lang('view.modal_message_delete')"
+            data-modal-action="@lang('view.delete')"
+            data-time-alert="2000"
+            class="delete-row btn btn-sm btn-secondary btn-action-table btn-custom"
+            data-toggle="tooltip" title="{{ __('view.delete') }}"
+        >
+            <i class="fas fa-trash fa-fw"></i>
+        </button>
+    @endif
+
 @endif
 
 

@@ -1,6 +1,20 @@
 @php
     $user_role = auth()->user()->role;
     $admin  = 1;
+
+
+
+     $userBranch = Modules\Cargo\Entities\Branch::where('user_id',auth()->user()->id)->first();
+        $branch_id= null;
+        if($userBranch){
+            $branch_id= $userBranch->id;
+        }else{
+        $userStaff  = Modules\Cargo\Entities\Staff::where('user_id',auth()->user()->id)->first();
+        if($userStaff){
+            $branch_id= $userStaff->branch_id;
+        }
+        }
+
 @endphp
 
 @extends('cargo::adminLte.layouts.master')
@@ -10,7 +24,7 @@
 @endsection
 
 @section('content')
-    
+
     <!--begin::Card-->
     <div class="card">
         <!--begin::Card header-->
@@ -42,8 +56,10 @@
                     @endif
 
                     <!--begin::Add user-->
-                    @if(auth()->user()->can('create-packages') || $user_role == $admin )
-                        <a href="{{ fr_route('packages.create') }}" class="btn btn-primary m-1">{{ __('cargo::view.add_package') }}</a>
+                    @if(  auth()->user()->can('create-packages') || $user_role == $admin  )
+                        @if($branch_id==null)
+                            <a href="{{ fr_route('packages.create') }}" class="btn btn-primary m-1">{{ __('cargo::view.add_package') }}</a>
+                        @endif
                     @endif
                     <!--end::Add user-->
                 </div>

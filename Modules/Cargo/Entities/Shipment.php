@@ -18,9 +18,32 @@ class Shipment extends Model implements HasMedia
     use HasFactory;
     use InteractsWithMedia;
 
-    protected $fillable = [];
+
+
+
+
     protected $guarded = [];
     protected $table = 'shipments';
+
+    protected $fillable = [
+        'code', 'status_id', 'type', 'branch_id', 'shipping_date',
+        'collection_time', 'client_status', 'client_id', 'client_phone',
+        'country_code', 'client_address', 'client_street_address_map',
+        'client_lat', 'client_lng', 'client_url', 'reciver_street_address_map',
+        'reciver_lat', 'reciver_lng', 'reciver_url', 'reciver_phone',
+        'follow_up_country_code', 'reciver_name', 'reciver_address',
+        'from_country_id', 'from_state_id', 'from_area_id',
+        'to_country_id', 'to_state_id', 'to_area_id',
+        'payment_type', 'paid', 'payment_integration_id', 'payment_method_id',
+        'tax', 'insurance', 'delivery_time', 'shipping_cost', 'return_cost',
+        'total_weight', 'amount_to_be_collected', 'employee_user_id',
+        'attachments_before_shipping', 'attachments_after_shipping',
+        'mission_id', 'captain_id', 'prev_branch', 'order_id',
+        'otp', 'barcode', 'price_package',
+    ];
+
+    public $timestamps = true; // Si estás usando las columnas created_at y updated_at
+
 
     //Shipment Types
     const PICKUP = 1;

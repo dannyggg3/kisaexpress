@@ -4,10 +4,10 @@
     <div class="fw-bolder me-5"><span class="me-2 selected-count">0</span>{{ __('view.selected') }}</div>
 
     @if ((isset($permission) && auth()->user()->can($permission)) || !isset($permission))
-        {{-- 
+        {{--
             data-callback = reload-page, reload-table, delete-row
         --}}
-        <button 
+        <button
             type="button"
             data-action="{{ $url }}"
             data-callback="{{ $callback ?? 'reload-table' }}"
@@ -64,7 +64,7 @@
             } else {
                 checkboxAllRows.prop('checked', false)
             }
-            
+
             if (checkSelectedOneAtleast()) {
                 actions.removeClass('d-none')
                 filter.addClass('d-none')
@@ -92,7 +92,7 @@
             checkBoxRowsSelected.click();
         }
     });
-    
+
     // choose one row
     $('body').on('change', '.checkbox-row', function(e) {
         toggleShowActions();

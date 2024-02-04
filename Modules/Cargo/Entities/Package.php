@@ -12,9 +12,15 @@ class Package extends Model
     protected $fillable = [];
     protected $guarded = [];
     protected $table = 'packages';
-    
+
     protected static function newFactory()
     {
         return \Modules\Cargo\Database\factories\PackageFactory::new();
+    }
+
+    //get country
+    public function country()
+    {
+        return $this->belongsTo('Modules\Cargo\Entities\Country', 'country_id');
     }
 }

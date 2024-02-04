@@ -128,4 +128,12 @@
   width: auto !important;
 }
 
+
+
+
+.form-control[readonly]{
+    background-color: #f5f8fa !important;
+    color: #6c757d !important;
+}
+
 /*# sourceMappingURL=custom.css.map*/

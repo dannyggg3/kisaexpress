@@ -11,6 +11,7 @@ use Modules\Cargo\Entities\Cost;
 use Modules\Cargo\Entities\ShipmentSetting;
 use Modules\Cargo\Entities\Area;
 use Modules\Acl\Repositories\AclRepository;
+use Modules\Cargo\Entities\Package;
 
 class CountryController extends Controller
 {
@@ -101,6 +102,15 @@ class CountryController extends Controller
         $states = State::where('country_id', $country_id)->where('covered', 1)->get();
         return response()->json($states);
     }
+
+
+    public function ajaxGetPackages(Request $request)
+    {
+        $country_id = $_GET['country_id'];
+        $states = Package::where('country_id', $country_id)->get();
+        return response()->json($states);
+    }
+
     public function ajaxGetAreas(Request $request)
     {
         $state_id = $request->state_id;

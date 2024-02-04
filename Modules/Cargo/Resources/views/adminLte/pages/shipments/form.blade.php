@@ -10,6 +10,7 @@
 
     $userBranch = Modules\Cargo\Entities\Branch::where('user_id', auth()->user()->id)->first();
     $userStaff = Modules\Cargo\Entities\Staff::where('user_id', auth()->user()->id)->first();
+
     $userClient = Modules\Cargo\Entities\Client::where('user_id', auth()->user()->id)->first();
     $userReciver = Modules\Cargo\Entities\Receiver::where('user_id', auth()->user()->id)->first();
 
@@ -121,9 +122,7 @@
 @endif
 
 @if ($user_role == $auth_branch || $user_role == $auth_staff || $user_role == $auth_client)
-    @php
-        dd($user_role, $auth_branch, $auth_staff, $auth_client);
-    @endphp
+
     @if (Modules\Cargo\Entities\ShipmentSetting::getVal('def_shipping_cost') == null ||
             count($countries) == 0 ||
             Modules\Cargo\Entities\State::where('covered', 1)->count() == 0 ||
@@ -1053,7 +1052,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Cargo x Libra:</label>
                             <input type="number" value="0" class="form-control" id="cost_libra" readonly
-                                name="Shipment['cost_libra']" min="1">
+                                name="Shipment[cost_libra]" min="1">
                         </div>
                     </div>
 
@@ -1064,7 +1063,7 @@
                                 Libra |
                                 Min = 1 Lbs</label>
                             <input type="number" value="0" class="form-control" id="cargo_libra" readonly
-                                name="Shipment['cargo_libra']" min="1">
+                                name="Shipment[cargo_libra]" min="1">
                         </div>
                     </div>
 
@@ -1072,7 +1071,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Descuento %</label>
                             <input type="number" value="0" class="form-control" id="descuento_por" readonly
-                                name="Shipment['descuento_por']" min="1">
+                                name="Shipment[descuento_por]" min="1">
                         </div>
                     </div>
 
@@ -1080,7 +1079,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Subtotal</label>
                             <input type="number" value="0" class="form-control" id="subtotal" readonly
-                                name="Shipment['subtotal']" min="1">
+                                name="Shipment[subtotal]" min="1">
                         </div>
                     </div>
 
@@ -1088,8 +1087,8 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6" id="labelIva">Iva 12%</label>
                             <input type="number" value="0" class="form-control" id="iva" readonly
-                                min="1" name="Shipment['iva']">
-                            <input type="hidden" id="iva_por" value="0.00" name="Shipment['iva_por']">
+                                min="1" name="Shipment[iva]">
+                            <input type="hidden" id="iva_por" value="0.00" name="Shipment[iva_por]">
                         </div>
                     </div>
 
@@ -1097,7 +1096,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Cargo por Guía</label>
                             <input type="number" value="0" class="form-control" id="cargo_guia" readonly
-                                name="Shipment['cargo_guia']" min="1">
+                                name="Shipment[cargo_guia]" min="1">
                         </div>
                     </div>
 
@@ -1105,7 +1104,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Impuestos</label>
                             <input type="number" value="0" class="form-control" id="impuestos"
-                                name="Shipment['impuestos']" onchange="calcularTotales()">
+                                name="Shipment[impuestos]" onchange="calcularTotales()">
                         </div>
                     </div>
 
@@ -1113,7 +1112,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Otros</label>
                             <input type="number" value="0" class="form-control" id="otros"
-                                name="Shipment['otros']" onchange="calcularTotales()">
+                                name="Shipment[otros]" onchange="calcularTotales()">
                         </div>
                     </div>
 
@@ -1127,7 +1126,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Valor declarado (FOB)</label>
                             <input type="number" value="0" class="form-control" id="fob" readonly
-                                name="Shipment['fob_v']" onchange="calcularTotales()">
+                                name="Shipment[fob_v]" onchange="calcularTotales()">
                         </div>
                     </div>
 
@@ -1146,7 +1145,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6" id="label_seguro">Cargo por seguro 0%</label>
                             <input type="number" value="0" class="form-control" id="cargo_seguro"
-                                min="1" name="Shipment['cargo_seguro']" readonly>
+                                min="1" name="Shipment[cargo_seguro]" readonly>
                         </div>
                     </div>
 
@@ -1164,7 +1163,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Cargo domicilio</label>
                             <input type="number" value="0" class="form-control" id="cargo_domicilio"
-                                min="1" readonly name="Shipment['cargo_domicilio']">
+                                min="1" readonly name="Shipment[cargo_domicilio]">
                         </div>
                     </div>
 
@@ -1180,7 +1179,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Número de piezas</label>
                             <input type="number" value="0" class="form-control" id="num_piezas"
-                                name="Shipment['num_piezas']" min="1" value="1">
+                                name="Shipment[num_piezas]" min="1" value="1">
                         </div>
 
                     </div>
@@ -1190,7 +1189,7 @@
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Total a pagar</label>
                             <h2 id="total_pagar"> 00.00 $ </h2>
-                            <input type="hidden" id="total_final" name="Shipment['total_final']">
+                            <input type="hidden" id="total_final" name="Shipment[total_final]">
                         </div>
 
                     </div>
@@ -1878,9 +1877,44 @@
                 }
             });
         }
+
+
+        function changeCountryToPackager(id) {
+            $.get("{{ route('ajax.packages') }}?country_id=" + id, function(data) {
+
+                $('select[name ="Package[0][package_id]"]').empty();
+                $('select[name ="Package[0][package_id]"]').append('<option value=""> Seleccione  </option>');
+
+                if(data.length == 0){
+                    //error
+                    Swal.fire("{{ __('cargo::view.error') }}", "No tiene paquetes configurados para este pais", "error");
+                }
+                for (let index = 0; index < data.length; index++) {
+
+                    let nameEs = JSON.parse(data[index]['name'], true)['es'];
+
+
+                    const element = data[index];
+                    var old_package = {{ old('Package[0][package_id]') ? old('Package[0][package_id]') : 'null' }};
+                    if (old_package == element['id']) {
+                        $('select[name ="Package[0][package_id]"]').append('<option selected value="' + element['id'] + '">' +
+                            nameEs + '</option>');
+                    } else {
+                        $('select[name ="Package[0][package_id]"]').append('<option value="' + element['id'] + '">' + nameEs + '</option>');
+                    }
+                }
+
+            });
+        }
+
+
+
+
+
         $('#change-country-to').change(function() {
             var id = $(this).val();
             changeCountryTo(id);
+            changeCountryToPackager(id);
         });
         @if (old('Shipment.to_country_id'))
             changeCountryTo({{ old('Shipment.to_country_id') }})

@@ -143,7 +143,22 @@ class ShipmentController extends Controller
             'Shipment.amount_to_be_collected'      => 'required',
             'Shipment.delivery_time'    => 'nullable',
             'Shipment.total_weight'     => 'required',
+            'Shipment.cost_libra'     => 'nullable',
+            'Shipment.cargo_libra'     => 'nullable',
+            'Shipment.descuento_por'     => 'nullable',
+            'Shipment.subtotal'     => 'nullable',
+            'Shipment.iva'     => 'nullable',
+            'Shipment.iva_por'     => 'nullable',
+            'Shipment.cargo_guia'     => 'nullable',
+            'Shipment.impuestos'     => 'nullable',
+            'Shipment.otros'    => 'nullable',
+            'Shipment.fob_v'     => 'nullable',
+            'Shipment.cargo_seguro'     => 'nullable',
+            'Shipment.cargo_domicilio'     => 'nullable',
+            'Shipment.num_piezas'     => 'nullable',
+            'Shipment.total_final'     => 'nullable',
         ]);
+
         try {
             DB::beginTransaction();
             $model = $this->storeShipment($request);
@@ -163,12 +178,37 @@ class ShipmentController extends Controller
 
     private function storeShipment($request, $token = null)
     {
+
+           //crear un json de un objeto
+
+           $resp=array(
+            "cost_libra" => $request->Shipment['cost_libra'],
+            "cargo_libra" => $request->Shipment['cargo_libra'],
+            "descuento_por" => $request->Shipment['descuento_por'],
+            "subtotal" => $request->Shipment['subtotal'],
+            "iva" => $request->Shipment['iva'],
+            "iva_por" => $request->Shipment['iva_por'],
+            "cargo_guia" => $request->Shipment['cargo_guia'],
+            "impuestos" => $request->Shipment['impuestos'],
+            "otros" => $request->Shipment['otros'],
+            "fob_v" => $request->Shipment['fob_v'],
+            "cargo_seguro" => $request->Shipment['cargo_seguro'],
+            "cargo_domicilio" => $request->Shipment['cargo_domicilio'],
+            "num_piezas" => $request->Shipment['num_piezas'],
+            "total_final" => $request->Shipment['total_final']
+        );
+
+
+
+
         $model = new Shipment();
         $model->fill($request->Shipment);
         $model->code = -1;
+        $model->price_package= json_encode($resp);
         $model->status_id = Shipment::SAVED_STATUS;
         $date = date_create();
         $today = date("Y-m-d");
+
 
         if (isset($token)) {
 
@@ -267,6 +307,13 @@ class ShipmentController extends Controller
         $costs = $this->applyShipmentCost($model, $request->Package);
 
         $model->fill($costs);
+
+        //agregar costos
+        $model->tax =(float)$resp['iva'] + (float)$resp['cargo_guia'] + (float)$resp['impuestos'] + (float)$resp['otros'];
+        $model->insurance= (float)$resp['cargo_seguro'] + (float)$resp['cargo_domicilio'];
+        $model->shipping_cost=$resp['total_final'];
+
+
         if (!$model->save()) {
             return response()->json(['message' => new \Exception()]);
         }

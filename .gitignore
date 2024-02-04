@@ -28,3 +28,12 @@ storage/framework/cache/data/
 /Modules/Widget/Resources/views/admin
 .env
 /temp
+
+#todos los .DS_Store DE TODOS LOS DIRECTORIOS
+.DS_Store
+/*.DS_Store
+
+
+
+
+

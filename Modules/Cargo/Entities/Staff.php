@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Cargo\Entities\Client;
 use Modules\Cargo\Entities\Branch;
-use Modules\Cargo\Entities\Staff;
 
 class Staff extends Model
 {
@@ -15,7 +14,7 @@ class Staff extends Model
     protected $fillable = [];
     protected $guarded = [];
     protected $table = 'staffs';
-    
+
     protected static function newFactory()
     {
         return \Modules\Cargo\Database\factories\StaffFactory::new();

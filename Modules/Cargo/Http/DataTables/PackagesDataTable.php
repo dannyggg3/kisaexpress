@@ -35,11 +35,11 @@ class PackagesDataTable extends DataTable
             ->rawColumns(['action', 'select','name'])
 
             ->filterColumn('name', function($query, $keyword) {
-                $query->where('name', 'LIKE', "%$keyword%");
+                $query->where('packages.name', 'LIKE', "%$keyword%");
             })
 
             ->orderColumn('name', function ($query, $order) {
-                $query->orderBy('name', $order);
+                $query->orderBy('packages.name', $order);
             })
 
             ->addColumn('select', function (Package $model) {
@@ -47,6 +47,7 @@ class PackagesDataTable extends DataTable
                 return view($adminTheme.'.components.modules.datatable.columns.checkbox', ['model' => $model, 'ifHide' => $model->id == 0]);
             })
             ->editColumn('name', function (Package $model) {
+
                 return json_decode($model->name, true)[app()->getLocale()];
             })
             ->editColumn('created_at', function (Package $model) {
@@ -76,12 +77,22 @@ class PackagesDataTable extends DataTable
      */
     public function query(Package $model, Request $request)
     {
+
+
+
+
         $query = $model->newQuery();
-        
+
+        //join country
+        $query->join('countries', 'packages.country_id', '=', 'countries.id')
+            ->select('packages.*', 'countries.name as country_name');
+
         // class filter for user only
         $package_filter = new PackageFilter($query, $request);
 
         $query = $package_filter->filterBy($this->filters);
+
+
 
         return $query;
     }
@@ -133,6 +144,7 @@ class PackagesDataTable extends DataTable
             Column::make('id')->title(__('cargo::view.table.#'))->width(50),
             Column::make('name')->title(__('cargo::view.table.name')),
             Column::make('cost')->title(__('cargo::view.table.cost')),
+            Column::make('country_name')->title('Pais'),
             Column::make('created_at')->title(__('view.created_at')),
             Column::computed('action')
                 ->title(__('view.action'))
