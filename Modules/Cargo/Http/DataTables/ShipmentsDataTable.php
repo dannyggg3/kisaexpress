@@ -58,7 +58,8 @@ class ShipmentsDataTable extends DataTable
                 return $model->client->name;
             })
             ->editColumn('shipping_cost', function (Shipment $model) {
-                return format_price($model->tax + $model->shipping_cost + $model->insurance);
+                //return format_price($model->tax + $model->shipping_cost + $model->insurance);
+                return format_price( $model->amount_to_be_collected);
             })
             ->editColumn('payment_method_id', function (Shipment $model) {
                 return $model->payment_method_id ?? "";
@@ -159,7 +160,7 @@ class ShipmentsDataTable extends DataTable
             Column::make('shipping_date')->title(__('cargo::view.shipping_date')),
             Column::make('created_at')->title(__('view.created_at')),
             Column::computed('action')->title(__('view.action'))->addClass('text-center not-export')->responsivePriority(-1),
-            Column::make('order_id')->visible(false),	
+            Column::make('order_id')->visible(false),
         ];
     }
 

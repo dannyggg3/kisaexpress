@@ -239,7 +239,7 @@
                                         <td class="pl-0 border-0 pt-7 d-flex align-items-center">{{$package->description}}</td>
                                         <td class="text-right align-middle pt-7">{{$package->qty}}</td>
                                         <td class="text-right align-middle pt-7">@if(isset($package->package->name)){{json_decode($package->package->name, true)[app()->getLocale()]}} @else - @endif</td>
-                                        <td class="pr-0 text-right align-middle text-primary pt-7">{{$package->weight." ". __('cargo::view.KG')." x ".$package->length." ". __('cargo::view.CM') ." x ".$package->width." ".__('cargo::view.CM')." x ".$package->height." ".__('cargo::view.CM')}}</td>
+                                        <td class="pr-0 text-right align-middle text-primary pt-7">{{$package->weight." Lbrs "}}</td>
                                     </tr>
                                 @endforeach
 
@@ -267,7 +267,7 @@
                                     <td>{{$shipment->payment_method_id}} ({{$shipment->getPaymentType()}})</td>
                                     <td>@if($shipment->paid == 1) {{ __('cargo::view.paid') }}@else {{ __('cargo::view.pending') }} @endif</td>
                                     <td>@if($shipment->paid == 1) {{\Carbon\Carbon::parse($shipment->payment->payment_date)->format('d-m-Y') ?? ""}} @else - @endif</td>
-                                    <td class="text-right text-primary font-size-h3 font-weight-boldest">{{format_price($shipment->tax + $shipment->shipping_cost + $shipment->insurance) }}<br /><span class="text-muted font-weight-bolder font-size-lg">{{ __('cargo::view.included_tax_insurance') }}</span></td>
+                                    <td class="text-right text-primary font-size-h3 font-weight-boldest">{{format_price($shipment->shipping_cost) }}<br /><span class="text-muted font-weight-bolder font-size-lg">{{ __('cargo::view.included_tax_insurance') }}</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -349,7 +349,7 @@
                     </div>
                     <!--end::Item-->
                 @empty
-                    
+
                 @endforelse
 
 

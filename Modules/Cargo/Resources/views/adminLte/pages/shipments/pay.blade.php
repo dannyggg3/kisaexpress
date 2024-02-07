@@ -1,4 +1,4 @@
-<?php 
+<?php
 use \Milon\Barcode\DNS1D;
 $d = new DNS1D();
 ?>
@@ -23,7 +23,7 @@ $d = new DNS1D();
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="article" />
         <meta property="og:title" content="{{ config('app.name') }}" />
-		@php 
+		@php
             $model = App\Models\Settings::where('group', 'general')->where('name','system_logo')->first();
         @endphp
         <link rel="shortcut icon" href="{{ $model->getFirstMediaUrl('system_logo') ? $model->getFirstMediaUrl('system_logo') : asset('assets/lte/media/logos/favicon.png') }}" />
@@ -34,7 +34,7 @@ $d = new DNS1D();
         <!--begin::Global Stylesheets Bundle(used by all pages)-->
 		<link href="{{ asset('assets/lte/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
         <!--end::Global Stylesheets Bundle-->
-        
+
         <!-- Select2 -->
         <link rel="stylesheet" href="{{ asset('assets/lte') }}/plugins/select2/css/select2.min.css">
         <!-- Theme style -->
@@ -61,7 +61,7 @@ $d = new DNS1D();
         <link rel="stylesheet" href="{{ asset('assets/lte') }}/plugins/dropzone/min/dropzone.min.css">
         <!-- flag-icon-css -->
         <link rel="stylesheet" href="{{ asset('assets/lte') }}/plugins/flag-icon-css/css/flag-icon.min.css">
-        
+
         <!--begin::Custom Stylesheets-->
 		<link href="{{ asset('assets/global/css/app.css') }}" rel="stylesheet" type="text/css" />
 		<link href="{{ asset('assets/custom/css/custom.css') }}" rel="stylesheet" type="text/css" />
@@ -91,7 +91,7 @@ $d = new DNS1D();
                 <div class="pb-10 d-flex justify-content-between pb-md-20 flex-column flex-md-row">
 
                     <h1 class="mb-10 display-4 font-weight-boldest">
-                        @php 
+                        @php
                             $system_logo = App\Models\Settings::where('group', 'general')->where('name','system_logo')->first();
                         @endphp
                         <img alt="Logo" src="{{  $system_logo->getFirstMediaUrl('system_logo') ? $system_logo->getFirstMediaUrl('system_logo') : asset('assets/lte/cargo-logo.svg') }}" class="logo" style="max-height: 90px;" />
@@ -131,7 +131,7 @@ $d = new DNS1D();
                         </div>
                     </div>
                     <!--end::Engage Widget 14-->
-                    
+
                     <div class="row mb-17 card card-custom card-stretch card-stretch-half gutter-b"  >
                         <!--begin::Header-->
                         <div class="mb-2 border-0 card-header">
@@ -174,7 +174,7 @@ $d = new DNS1D();
 
                                             <td class="pb-6 text-right align-middle font-weight-bold text-muted">{{ __('cargo::view.type') }}: @if(isset($package->package->name)){{json_decode($package->package->name, true)[app()->getLocale()]}}@endif</td>
                                             <td class="pb-6 text-right align-middle font-weight-bold text-muted">{{ __('cargo::view.weight') }}: {{$package->weight}}</td>
-                                            <td class="pb-6 text-right align-middle font-weight-bolder font-size-lg text-dark-75">{{$package->length."x".$package->width."x".$package->height}} <br> </td>
+                                            {{-- <td class="pb-6 text-right align-middle font-weight-bolder font-size-lg text-dark-75">{{$package->length."x".$package->width."x".$package->height}} <br> </td> --}}
                                         </tr>
                                         @endforeach
 
@@ -184,7 +184,7 @@ $d = new DNS1D();
                             <!--end::Table-->
                             <div class="mb-8 d-flex flex-column">
                                 <span class="mb-4 text-dark font-weight-bold">{{ __('cargo::view.total_cost') }}</span>
-                                <span class="text-muted font-weight-bolder font-size-lg">{{format_price($shipment->tax + $shipment->shipping_cost + $shipment->insurance) }}</span>
+                                <span class="text-muted font-weight-bolder font-size-lg">{{format_price($shipment->shipping_cost ) }}</span>
                                 <span class="text-muted font-weight-bolder font-size-lg">{{ __('cargo::view.included_tax_insurance') }}</span>
                             </div>
                         </div>
@@ -240,7 +240,7 @@ $d = new DNS1D();
             bsCustomFileInput.init();
             });
         </script>
-		
+
 		{{-- Show message alert from session flash --}}
 		@include('adminLte.helpers.message-alert')
 		<!--end::Javascript-->

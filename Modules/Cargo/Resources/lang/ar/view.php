@@ -250,7 +250,7 @@ return [
     'change' => 'يتغيرون',
     'change_status' => 'تغيير الوضع',
     'payment_link_copied' => 'تم نسخ رابط الدفع',
-    'KG' => 'KG',
+    'KG' => 'LBS',
     'CM' => 'CM',
     'approve_shipment_action' => 'الموافقة على إجراء الشحن',
     'refuse_shipment_action' => 'رفض إجراء الشحن',

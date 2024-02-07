@@ -247,7 +247,7 @@ return [
     'change' => 'Cambio',
     'change_status' => 'Cambiar Estado',
     'payment_link_copied' => 'Enlace de pago copiado',
-    'KG' => 'KG',
+    'KG' => 'LBS',
     'CM' => 'CM',
     'approve_shipment_action' => 'Aprobar acción de envío',
     'refuse_shipment_action' => 'Rechazar acción de envío',
