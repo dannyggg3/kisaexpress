@@ -128,7 +128,33 @@ class ClientController extends Controller
      */
     public function store(ClientRequest $request)
     {
-        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us', 'follow_up_mobile', 'follow_up_country_code', 'follow_up_name', 'name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id', 'address']);
+        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us',
+
+
+        'name',
+        'email',
+        'password',
+        'responsible_mobile',
+        'country_code',
+
+         'national_id',
+         'branch_id', 'address']);
+
+             //merge $request responsible_mobile and country_code to $data
+        $request->merge(['responsible_name' => $data['name']]);
+        $request->merge(['follow_up_name' => $data['name']]);
+        $request->merge(['follow_up_mobile' => $data['responsible_mobile']]);
+        $request->merge(['follow_up_country_code' => $data['country_code']]);
+
+
+
+
+         $data['responsible_name']=$data['name'];
+         $data['follow_up_name']=$data['name'];
+         $data['follow_up_mobile']=$data['responsible_mobile'];
+         $data['follow_up_country_code']=$data['country_code'];
+
+
 
 
 
@@ -208,6 +234,8 @@ class ClientController extends Controller
         }
 
         $client->addFromMediaLibraryRequest($request->image)->toMediaCollection('avatar');
+
+
         event(new AddClient($client));
         return redirect()->route('clients.index')->with(['message_alert' => __('cargo::messages.created')]);
     }
@@ -232,18 +260,28 @@ class ClientController extends Controller
             'password' => 'required|string|min:6',
             'responsible_mobile' => 'required|digits_between:8,20',
             'country_code' => $countryCodeReq,
-            'responsible_name' => 'required|string|min:3|max:50',
             'national_id'   => 'required',
             'branch_id' => 'required',
             'terms_conditions' => 'required',
         ]);
 
-        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id']);
+
+
+
+
+
+        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code',  'national_id', 'branch_id']);
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];
         $Userdata['password'] = $data['password'];
         $Userdata['role']     = 4;
+
+
+        $data['responsible_name']=$data['name'];
+        $data['follow_up_name']=$data['name'];
+        $data['follow_up_mobile']=$data['responsible_mobile'];
+        $data['follow_up_country_code']=$data['country_code'];
 
         $userRegistrationHelper = new UserRegistrationHelper();
         $response = $userRegistrationHelper->NewUser($Userdata);
@@ -407,11 +445,28 @@ class ClientController extends Controller
 
         $client = Client::findOrFail($id);
 
-        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us', 'follow_up_mobile', 'follow_up_country_code', 'follow_up_name', 'name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name', 'national_id', 'branch_id', 'address']);
+        $data = $request->only(['def_mile_cost', 'def_return_mile_cost', 'def_mile_cost_gram', 'def_return_mile_cost_gram', 'def_return_cost_gram', 'def_insurance_gram', 'def_tax_gram', 'def_shipping_cost_gram', 'def_return_cost', 'def_insurance', 'def_tax', 'def_shipping_cost', 'supply_cost', 'pickup_cost', 'how_know_us',   'name', 'email', 'password', 'responsible_mobile', 'country_code',  'national_id', 'branch_id', 'address']);
+
+        //merge $request responsible_mobile and country_code to $data
+        $request->merge(['responsible_name' => $data['name']]);
+        $request->merge(['follow_up_name' => $data['name']]);
+        $request->merge(['follow_up_mobile' => $data['responsible_mobile']]);
+        $request->merge(['follow_up_country_code' => $data['country_code']]);
+
+
+
+
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];
         $Userdata['password'] = $data['password'];
+
+        $data['responsible_name']=$data['name'];
+        $data['follow_up_name']=$data['name'];
+        $data['follow_up_mobile']=$data['responsible_mobile'];
+        $data['follow_up_country_code']=$data['country_code'];
+
+
         $userRegistrationHelper = new UserRegistrationHelper($client->user_id);
         $response = $userRegistrationHelper->NewUser($Userdata);
         if (!$response['success']) {

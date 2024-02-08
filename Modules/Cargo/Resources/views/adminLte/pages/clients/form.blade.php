@@ -61,7 +61,7 @@
     <!--end::Label-->
     <!--begin::Input group-->
     <div class="col-lg-12 fv-row">
-       
+
     </div>
     <!--end::Input group-->
 </div> --}}
@@ -102,7 +102,7 @@
         <!--end::Label-->
         <div class="input-group mb-4">
             <i id="check" class="far fa-eye" id="togglePassword" style="cursor: pointer;position: absolute;right: 0;padding: 3%;font-size: 16px;"></i>
-            
+
         </div>
     </div>
     <!--end::Input group--> --}}
@@ -130,27 +130,12 @@
 </div>
 <!--end::Input group-->
 
+<input type="hidden" name="responsible_name" value='kisaexpressss'>
+
+
 <div class="row mb-6">
 
-    <!--begin::Input group --  Owner Name -->
-    <!--begin::Input group-->
-    <div class="col-lg-6 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6 required">{{ __('cargo::view.table.owner_name') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="text" name="responsible_name"
-                class="form-control form-control-lg @error('responsible_name') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.table.owner_name') }}"
-                value="{{ old('responsible_name', isset($model) ? $model->responsible_name : '') }}" />
-            @error('responsible_name')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
+
 
 
     <!--begin::Input group --  Owner Phone -->
@@ -183,7 +168,7 @@
 
     <!--begin::Input group --  follow_up_name -->
     <!--begin::Input group-->
-    <div class="col-lg-6 fv-row">
+    {{-- <div class="col-lg-6 fv-row">
         <!--begin::Label-->
         <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.table.follow_up_name') }}</label>
         <!--end::Label-->
@@ -198,13 +183,13 @@
                 </div>
             @enderror
         </div>
-    </div>
+    </div> --}}
     <!--end::Input group-->
 
 
     <!--begin::Input group --  follow_up_mobile -->
     <!--begin::Input group-->
-    <div class="col-lg-6 fv-row">
+    {{-- <div class="col-lg-6 fv-row">
         <!--begin::Label-->
         <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.table.follow_up_mobile') }}</label>
         <!--end::Label-->
@@ -223,7 +208,7 @@
                 </div>
             @enderror
         </div>
-    </div>
+    </div> --}}
     <!--end::Input group-->
 </div>
 <!--end::Input group-->
@@ -589,434 +574,11 @@
     </div>
 </div>
 
-<!--begin::Input group -- How Know Us -->
-<div class="row mb-6">
-
-    <!--begin::Input group-->
-    <div class="fv-row col-lg-12 form-group">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.table.customer_source') }}</label>
-        <!--end::Label-->
-
-        <select class="form-control  @error('how_know_us') is-invalid @enderror" name="how_know_us"
-            data-control="select2" data-placeholder="{{ __('cargo::view.table.customer_source') }}"
-            data-allow-clear="true">
-            <option></option>
-            <option {{ old('how_know_us') == 'Facebook' ? 'selected' : '' }}
-                @if ($typeForm == 'edit') {{ $model->how_know_us == 'Facebook' ? 'selected' : '' }} @endif
-                value="Facebook">{{ __('cargo::view.facebook') }}
-            </option>
-            <option {{ old('how_know_us') == 'Website' ? 'selected' : '' }}
-                @if ($typeForm == 'edit') {{ $model->how_know_us == 'Website' ? 'selected' : '' }} @endif
-                value="Website">{{ __('cargo::view.website') }}
-            </option>
-            <option {{ old('how_know_us') == 'Friend' ? 'selected' : '' }}
-                @if ($typeForm == 'edit') {{ $model->how_know_us == 'Friend' ? 'selected' : '' }} @endif
-                value="Friend">{{ __('cargo::view.friend') }}
-            </option>
-            <option {{ old('how_know_us') == 'Sales Team' ? 'selected' : '' }}
-                @if ($typeForm == 'edit') {{ $model->how_know_us == 'Sales Team' ? 'selected' : '' }} @endif
-                value="Sales Team">{{ __('cargo::view.sales_team') }}
-            </option>
-            <option {{ old('how_know_us') == 'Google' ? 'selected' : '' }}
-                @if ($typeForm == 'edit') {{ $model->how_know_us == 'Google' ? 'selected' : '' }} @endif
-                value="Google">{{ __('cargo::view.google') }}
-            </option>
-        </select>
-        @error('how_know_us')
-            <div class="invalid-feedback">
-                {{ $message }}
-            </div>
-        @enderror
-    </div>
-    <!--end::Input group-->
-</div>
-<!--end::Input group-->
-
-<!--begin::Input group --  Missions Costs -->
-<div class="row mb-6">
-
-    <div class="col-lg-12 card-header">
-        <h5>{{ __('cargo::view.missions_costs') }}</h5>
-    </div>
-
-    <!--begin::Input group --  pickup_cost -->
-    <!--begin::Input group-->
-    <div class="col-lg-6 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.custom_pickup_cost') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="pickup_cost"
-                class="form-control form-control-lg @error('pickup_cost') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.custom_pickup_cost') }}"
-                value="{{ old('pickup_cost', isset($model) ? $model->pickup_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_pickup_cost')) }}" />
-            @error('pickup_cost')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-
-
-    <!--begin::Input group --  Custom Supply Cost -->
-    <!--begin::Input group-->
-    <div class="col-lg-6 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.custom_supply_cost') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="supply_cost"
-                class="form-control form-control-lg @error('supply_cost') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.custom_supply_cost') }}"
-                value="{{ old('supply_cost', isset($model) ? $model->supply_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_supply_cost')) }}" />
-            @error('supply_cost')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-</div>
-<!--end::Input group-->
-
-<!--begin::Input group --  Default Costs For The First kg -->
-<div class="row mb-6">
-
-    <div class="col-lg-12 card-header">
-        <h5>{{ __('cargo::view.default_costs_for_the_first_kg') }}</h5>
-    </div>
-
-    <!--begin::Input group --  Default Shipping Cost -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">
-            @if ($is_def_mile_or_fees == 1)
-                {{ __('cargo::view.default_mile_cost') }}
-            @else
-                {{ __('cargo::view.default_shipping_cost') }}
-            @endif
-        </label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            @if ($is_def_mile_or_fees == 1)
-                <input type="number" min="0" name="def_mile_cost"
-                    class="form-control form-control-lg @error('def_mile_cost') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.default_mile_cost') }}"
-                    value="{{ old('def_mile_cost', isset($model) ? $model->def_mile_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_mile_cost')) }}" />
-                @error('def_mile_cost')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @elseif($is_def_mile_or_fees == 2)
-                <input type="number" min="0" name="def_shipping_cost"
-                    class="form-control form-control-lg @error('def_shipping_cost') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.default_shipping_cost') }}"
-                    value="{{ old('def_shipping_cost', isset($model) ? $model->def_shipping_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_shipping_cost')) }}" />
-                @error('def_shipping_cost')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @endif
-
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Default Tax -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.default_tax') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="def_tax"
-                class="form-control form-control-lg @error('def_tax') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.default_tax') }}"
-                value="{{ old('def_tax', isset($model) ? $model->def_tax : Modules\Cargo\Entities\ShipmentSetting::getVal('def_tax')) }}" />
-            @error('def_tax')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Default Insurance -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.default_insurance') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="def_insurance"
-                class="form-control form-control-lg @error('def_insurance') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.default_insurance') }}"
-                value="{{ old('def_insurance', isset($model) ? $model->def_insurance : Modules\Cargo\Entities\ShipmentSetting::getVal('def_insurance')) }}" />
-            @error('def_insurance')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Default Returned Shipment Cost -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">
-            @if ($is_def_mile_or_fees == 1)
-                {{ __('cargo::view.default_returned_mile_cost') }}
-            @else
-                {{ __('cargo::view.default_returned_shipment_cost') }}
-            @endif
-        </label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            @if ($is_def_mile_or_fees == 1)
-                <input type="number" min="0" name="def_return_mile_cost"
-                    class="form-control form-control-lg @error('def_return_mile_cost') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.default_returned_mile_cost') }}"
-                    value="{{ old('def_return_mile_cost', isset($model) ? $model->def_return_mile_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_return_mile_cost')) }}" />
-                @error('def_return_mile_cost')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @elseif($is_def_mile_or_fees == 2)
-                <input type="number" min="0" name="def_return_cost"
-                    class="form-control form-control-lg @error('def_return_cost') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.default_returned_shipment_cost') }}"
-                    value="{{ old('def_return_cost', isset($model) ? $model->def_return_cost : Modules\Cargo\Entities\ShipmentSetting::getVal('def_return_cost')) }}" />
-                @error('def_return_cost')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @endif
-        </div>
-    </div>
-    <!--end::Input group-->
-
-</div>
-<!--end::Input group-->
-
-<!--begin::Input group --  Extra Costs For Kg -->
-<div class="row mb-6">
-
-    <div class="col-lg-12 card-header">
-        <h5>{{ __('cargo::view.extra_costs_for_kg') }}</h5>
-    </div>
-
-    <!--begin::Input group --  Fixed Shipping Cost/Kg -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">
-            @if ($is_def_mile_or_fees == 1)
-                {{ __('cargo::view.fixed_mile_cost_Kg') }}
-            @else
-                {{ __('cargo::view.fixed_shipping_cost_Kg') }}
-            @endif
-        </label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            @if ($is_def_mile_or_fees == 2)
-                <input type="number" min="0" name="def_shipping_cost_gram"
-                    class="form-control form-control-lg @error('def_shipping_cost_gram') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.fixed_shipping_cost_Kg') }}"
-                    value="{{ old('def_shipping_cost_gram', isset($model) ? $model->def_shipping_cost_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_shipping_cost_gram')) }}" />
-                @error('def_shipping_cost_gram')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @elseif($is_def_mile_or_fees == 1)
-                <input type="number" min="0" name="def_mile_cost_gram"
-                    class="form-control form-control-lg @error('def_mile_cost_gram') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.fixed_mile_cost_Kg') }}"
-                    value="{{ old('def_mile_cost_gram', isset($model) ? $model->def_mile_cost_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_mile_cost_gram')) }}" />
-                @error('def_mile_cost_gram')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @endif
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Fixed Tax/Kg -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.fixed_tax_Kg') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="def_tax_gram"
-                class="form-control form-control-lg @error('def_tax_gram') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.fixed_tax_Kg') }}"
-                value="{{ old('def_tax_gram', isset($model) ? $model->def_tax_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_tax_gram')) }}" />
-            @error('def_tax_gram')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Fixed Insurance/Kg -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.fixed_insurance_Kg') }}</label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            <input type="number" min="0" name="def_insurance_gram"
-                class="form-control form-control-lg @error('def_insurance_gram') is-invalid @enderror"
-                placeholder="{{ __('cargo::view.fixed_insurance_Kg') }}"
-                value="{{ old('def_insurance_gram', isset($model) ? $model->def_insurance_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_insurance_gram')) }}" />
-            @error('def_insurance_gram')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group --  Fixed Returned Shipment Cost/Kg -->
-    <!--begin::Input group-->
-    <div class="col-lg-4 fv-row">
-        <!--begin::Label-->
-        <label class="col-form-label fw-bold fs-6">
-            @if ($is_def_mile_or_fees == 1)
-                {{ __('cargo::view.fixed_returned_mile_cost_Kg') }}
-            @else
-                {{ __('cargo::view.fixed_returned_shipment_cost_Kg') }}
-            @endif
-        </label>
-        <!--end::Label-->
-        <div class="input-group mb-4">
-            @if ($is_def_mile_or_fees == 2)
-                <input type="number" min="0" name="def_return_cost_gram"
-                    class="form-control form-control-lg @error('def_return_cost_gram') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.fixed_returned_shipment_cost_Kg') }}"
-                    value="{{ old('def_return_cost_gram', isset($model) ? $model->def_return_cost_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_return_cost_gram')) }}" />
-                @error('def_return_cost_gram')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @elseif($is_def_mile_or_fees == 1)
-                <input type="number" min="0" name="def_return_mile_cost_gram"
-                    class="form-control form-control-lg @error('def_return_mile_cost_gram') is-invalid @enderror"
-                    placeholder="{{ __('cargo::view.fixed_returned_mile_cost_Kg') }}"
-                    value="{{ old('def_return_mile_cost_gram', isset($model) ? $model->def_return_mile_cost_gram : Modules\Cargo\Entities\ShipmentSetting::getVal('def_return_mile_cost_gram')) }}" />
-                @error('def_return_mile_cost_gram')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            @endif
-        </div>
-    </div>
-    <!--end::Input group-->
-
-</div>
-<!--end::Input group-->
 
 
 
-<!--begin::Input group --  Extra Fees for Package Types -->
-<div class="row mb-5">
-    <div class="col-lg-12 card-header">
-        <h5>{{ __('cargo::view.extra_fees_for_package_types') }}</h5>
-    </div>
-    <div class="col-lg-12 fv-row">
-        @if (count($packages = Modules\Cargo\Entities\Package::all()))
-            <table class="table mb-0 aiz-table">
-                <thead>
-                    <tr>
-                        <th>{{ __('cargo::view.table.name') }}</th>
-                        <th>{{ __('cargo::view.extra_cost') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if ($typeForm == 'create')
-                        @foreach ($packages as $key => $package)
-                            <tr>
-                                <td>{{ json_decode($package->name, true)[app()->getLocale()] }}</td>
-                                <td>
 
-                                    <input type="number" min="0" name="package_extra[]" class="form-control"
-                                        id="" value="{{ $package->cost }}" />
-                                    <input type="hidden" name="package_id[]" value="{{ $package->id }}">
 
-                                </td>
-                            </tr>
-                        @endforeach
-                    @elseif($typeForm == 'edit')
-                        @if ($model)
-                            @php
-                                $package_ids[] = '';
-                            @endphp
-                            @foreach ($model->packages as $key => $package)
-                                @php
-                                    $package_ids[] = $package->package_id;
-                                @endphp
-                                <tr>
-                                    <td>{{ json_decode($package->name, true)[app()->getLocale()] }}</td>
-                                    <td>
-
-                                        <input type="number" min="0" name="package_extra[]"
-                                            class="form-control" id="" value="{{ $package->cost }}" />
-                                        <input type="hidden" name="package_id[]"
-                                            value="{{ $package->package_id }}">
-
-                                    </td>
-                                </tr>
-                            @endforeach
-                            @foreach ($packages = Modules\Cargo\Entities\Package::whereNotIn('id', $package_ids)->get() as $key => $package)
-                                <tr>
-                                    <td>{{ json_decode($package->name, true)[app()->getLocale()] }}</td>
-                                    <td>
-
-                                        <input type="number" min="0" name="package_extra[]"
-                                            class="form-control" id="" value="{{ $package->cost }}" />
-                                        <input type="hidden" name="package_id[]" value="{{ $package->id }}">
-
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    @endif
-                </tbody>
-            </table>
-        @else
-            <div class="alert alert-danger col-lg-8" style="margin: auto;margin-top:10px;" role="alert">
-                {{ __('cargo::view.please_configure_package_types') }},
-                @if (auth()->user()->can('manage-packages') || $user_role == $admin)
-                    <a class="alert-link"
-                        href="{{ route('packages.index') }}">{{ __('cargo::view.configure_now') }}</a>
-                @else
-                    {{ __('cargo::view.configure_now') }}
-                @endif
-            </div>
-        @endif
-    </div>
-</div>
-<!--end::Input group-->
 
 {{-- Inject styles --}}
 @section('styles')
