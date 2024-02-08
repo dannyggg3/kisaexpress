@@ -8,6 +8,23 @@
     <!--begin::Input group --  Receiver name -->
     <!--begin::Input group-->
      <input type="hidden" name="user_id" value="{{auth()->user()->id}}" />
+
+     {{-- documento de identidad document --}}
+
+    <div class="col-lg-6 fv-row">
+        <!--begin::Label-->
+        <label class="col-form-label fw-bold fs-6 required">Documento de identidad</label>
+        <!--end::Label-->
+        <div class="input-group mb-4">
+            <input type="text" name="document" class="form-control form-control-lg @error('document') is-invalid @enderror" placeholder="Documento de identidad" value="{{ old('document', isset($model) ? $model->document : '') }}" />
+            @error('document')
+                <div class="invalid-feedback">
+                    {{ $message }}
+                </div>
+            @enderror
+        </div>
+    </div>
+
     <div class="col-lg-6 fv-row">
         <!--begin::Label-->
         <label class="col-form-label fw-bold fs-6 required">{{ __('cargo::view.receiver_name') }}</label>
@@ -37,11 +54,25 @@
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
-                @enderror   
+                @enderror
             </div>
         </div>
     </div>
     <!--end::Input group-->
+
+    <div class="col-lg-6 fv-row">
+        <!--begin::Label-->
+        <label class="col-form-label fw-bold fs-6 required">Zip code</label>
+        <!--end::Label-->
+        <div class="input-group mb-4">
+            <input type="text" name="postal_code" class="form-control form-control-lg @error('postal_code') is-invalid @enderror" placeholder="Codigo postal" value="{{ old('postal_code', isset($model) ? $model->postal_code : '') }}" />
+            @error('postal_code')
+                <div class="invalid-feedback">
+                    {{ $message }}
+                </div>
+            @enderror
+        </div>
+    </div>
 </div>
 <!--end::Input group-->
 
@@ -58,14 +89,18 @@
         data-allow-clear="true"
     >
         <option></option>
-        @foreach($branches as $branch)
-            <option value="{{ $branch->id }}"
-                {{ old('branch_id') == $branch->id ? 'selected' : '' }}
-                @if($typeForm == 'edit')
-                    {{ $model->branch_id == $branch->id ? 'selected' : '' }}
-                @endif
-            >{{ $branch->name }}</option>
-        @endforeach
+        @if (isset($branches))
+            @foreach($branches as $branch)
+                <option value="{{ $branch->id }}"
+                    {{ old('branch_id') == $branch->id ? 'selected' : '' }}
+                    @if($typeForm == 'edit')
+                        {{ $model->branch_id == $branch->id ? 'selected' : '' }}
+                    @endif
+                >{{ $branch->name }}</option>
+            @endforeach
+
+        @endif
+
     </select>
     @error('branch_id')
         <div class="invalid-feedback">
@@ -86,3 +121,7 @@
         @enderror
     </div>
 </div>
+
+
+
+

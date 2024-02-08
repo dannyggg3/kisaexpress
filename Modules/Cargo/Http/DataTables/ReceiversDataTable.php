@@ -13,14 +13,14 @@ use Modules\Cargo\Http\Filter\ReceiverFilter;
 
 class ReceiversDataTable extends DataTable
 {
-    
+
     public $table_id = 'receivers';
     public $btn_exports = [
         'excel',
         'print',
         'pdf'
     ];
-    public $filters = ['name' , 'reciver_address' , 'receiver_mobile' , 'created_at'];
+    public $filters = ['name' , 'reciver_address' , 'receiver_mobile' , 'created_at','document'];
     /**
      * Build DataTable class.
      *
@@ -40,6 +40,9 @@ class ReceiversDataTable extends DataTable
             //     $query->orWhere('receiver_mobile', 'LIKE', "%$keyword%");
             // })
 
+            //document
+
+
             ->orderColumn('name', function ($query, $order) {
                 $query->orderBy('name', $order);
             })
@@ -47,7 +50,7 @@ class ReceiversDataTable extends DataTable
             ->orderColumn('reciver_address', function ($query, $order) {
                 $query->orderBy('reciver_address', $order);
             })
-            
+
             ->orderColumn('receiver_mobile', function ($query, $order) {
                 $query->orderBy('receiver_mobile', $order);
             })
@@ -57,17 +60,17 @@ class ReceiversDataTable extends DataTable
             })
 
 
-            
+
             ->addColumn('action', function (Receiver $model) {
                 $adminTheme = env('ADMIN_THEME', 'adminLte');return view('cargo::'.$adminTheme.'.pages.receicers.columns.actions', ['model' => $model, 'table_id' => $this->table_id]);
             });
     }
 
-  
+
     public function query(Receiver $model, Request $request)
     {
         $query = $model->newQuery();
-        
+
         // class filter for user only
         $receiver_filter = new ReceiverFilter($query, $request);
 
@@ -112,6 +115,8 @@ class ReceiversDataTable extends DataTable
     {
         return [
             Column::make('id')->title(__('cargo::view.table.#'))->width(50),
+            //document
+            Column::make('document')->title('Identificacion'),
             Column::make('name')->title(__('cargo::view.receiver_name')),
             Column::make('reciver_address')->title(__('cargo::view.receiver_address')),
             Column::make('receiver_mobile')->title(__('cargo::view.receiver_phone')),

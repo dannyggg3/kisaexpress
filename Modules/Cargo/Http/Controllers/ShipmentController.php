@@ -1386,7 +1386,7 @@ class ShipmentController extends Controller
                 ],
             ]);
             $adminTheme = env('ADMIN_THEME', 'adminLte');
-            return view('cargo::' . $adminTheme . '.pages.shipments.print-invoice', compact('shipment'));
+            return view('cargo::' . $adminTheme . '.pages.shipments.print-invoice-new', compact('shipment'));
         }
     }
 

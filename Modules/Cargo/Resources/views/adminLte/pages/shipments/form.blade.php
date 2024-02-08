@@ -292,7 +292,7 @@
                             data-country="{{ $client->country_code }}"
                             {{ old('Shipment.client_id') == $client->id ? 'selected' : '' }}
                             @if ($typeForm == 'edit') {{ $model->client_id == $client->id ? 'selected' : '' }} @endif>
-                            {{ $client->name }}</option>
+                            {{  $client->national_id . ' - ' .$client->name }}</option>
                     @endforeach
 
                 </select>
@@ -473,7 +473,7 @@
                             data-country="{{ $client->country_code }}" data-address="{{ $client->reciver_address }}"
                             {{ old('Shipment.reciver_name') == $client->name ? 'selected' : '' }}
                             @if ($typeForm == 'edit') {{ $model->reciver_name == $client->name ? 'selected' : '' }} @endif>
-                            {{ $client->name }}</option>
+                            {{ $client->document .' - '.  $client->name }}</option>
                     @endforeach
                 </select>
                 @error('Shipment.reciver_name')

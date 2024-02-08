@@ -19,7 +19,7 @@
         >
             <option></option>
             @foreach($countries as $country)
-                <option value="{{ $country->id }}" 
+                <option value="{{ $country->id }}"
                     {{ old('country_id') == $country->id ? 'selected' : '' }}
                     @if($typeForm == 'edit')
                         {{ $model->state->country_id == $country->id ? 'selected' : '' }}
@@ -27,7 +27,7 @@
                 >{{ $country->name }}</option>
             @endforeach
         </select>
-        @error('country_id') 
+        @error('country_id')
             <div class="invalid-feedback">
                 {{ $message }}
             </div>
@@ -55,14 +55,14 @@
             <option></option>
             @if($typeForm == 'edit')
                 @foreach($states as $state)
-                    <option value="{{ $state->id }}" 
+                    <option value="{{ $state->id }}"
                         {{ old('state_id') == $state->id ? 'selected' : '' }}
                         {{ $model->state_id == $state->id ? 'selected' : '' }}
                     >{{ $state->name }}</option>
                 @endforeach
             @endif
         </select>
-        @error('state_id') 
+        @error('state_id')
             <div class="invalid-feedback">
                 {{ $message }}
             </div>
@@ -121,6 +121,67 @@
 <!--end::Input group-->
 
 
+{{-- direccion --}}
+<div class="row mb-6">
+    <div class="col-lg-12 fv-row">
+        <label class="col-form-label required fw-bold fs-6">{{ __('cargo::view.address') }}</label>
+        {{-- textarea --}}
+        <textarea
+            class="form-control "
+            rows="3"
+            name="address"
+            placeholder="{{ __('cargo::view.address') }}"
+        >{{ isset($model) ? $model->address : old('address') }}</textarea>
+        @error('address')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+    </div>
+</div>
+
+{{-- phone --}}
+<div class="row mb-6">
+    <div class="col-lg-12 fv-row">
+        <label class="col-form-label required fw-bold fs-6">Telefonos</label>
+        {{-- input --}}
+        <input
+            type="text"
+            class="form-control "
+            name="phone"
+            placeholder="Telefonos"
+            value="{{ isset($model) ? $model->phone : old('phone') }}"
+        >
+        @error('phone')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+    </div>
+</div>
+
+{{-- email --}}
+<div class="row mb-6">
+    <div class="col-lg-12 fv-row">
+        <label class="col-form-label  fw-bold fs-6">Codigo postal</label>
+        {{-- input --}}
+        <input
+            type="text"
+            class="form-control "
+            name="postal_code"
+            placeholder="Codigo postal"
+            value="{{ isset($model) ? $model->postal_code : old('postal_code') }}"
+        >
+        @error('postal_code')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+    </div>
+</div>
+
+
+
 {{-- Inject Scripts --}}
 @push('js-component')
 
@@ -133,12 +194,12 @@
             $.get("{{route('ajax.getStates')}}?country_id=" + id, function(data) {
                 console.log(data);
                 $('select[name ="state_id"]').empty();
-                
+
                 for (let index = 0; index < data.length; index++) {
                     const element = data[index];
 
                     $('select[name ="state_id"]').append('<option value="' + element['id'] + '">' + element['name'] + '</option>');
-                    
+
                 }
             });
         });

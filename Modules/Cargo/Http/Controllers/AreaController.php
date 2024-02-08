@@ -85,7 +85,7 @@ class AreaController extends Controller
      */
     public function store(AreaRequest $request)
     {
-        $data = $request->only(['state_id','country_id','name']);
+        $data = $request->only(['state_id','country_id','name','address','phone','postal_code']);
         $data['name'] = json_encode($request->name);
         $area = Area::create($data);
         return redirect()->route('areas.index')->with(['message_alert' => __('cargo::messages.created')]);
@@ -140,7 +140,7 @@ class AreaController extends Controller
         }
 
         $area = Area::findOrFail($id);
-        $data = $request->only(['name', 'country_id','state_id']);
+        $data = $request->only(['name', 'country_id','state_id','address','phone','postal_code']);
         $data['name'] = json_encode($request->name);
         $area->update($data);
         return redirect()->route('areas.index')->with(['message_alert' => __('cargo::messages.saved')]);

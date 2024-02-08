@@ -4,6 +4,9 @@
     $user_role = auth()->user()->role;
     $admin  = 1;
     $code = filter_var($shipment->code, FILTER_SANITIZE_NUMBER_INT);
+
+
+
 @endphp
 
 @extends('cargo::adminLte.layouts.master')

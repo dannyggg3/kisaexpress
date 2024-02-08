@@ -21,7 +21,7 @@ use Modules\Cargo\Entities\Receiver;
 
 class ReceiversController extends Controller
 {
-  
+
     private $aclRepo;
 
     public function __construct(AclRepository $aclRepository)
@@ -44,7 +44,7 @@ class ReceiversController extends Controller
      */
     public function index(ReceiversDataTable $dataTable)
     {
-     
+
         breadcrumb([
             [
                 'name' => __('cargo::view.dashboard'),
@@ -56,7 +56,7 @@ class ReceiversController extends Controller
         ]);
         $data_with = [];
         $share_data = array_merge(get_class_vars(ReceiversDataTable::class), $data_with);
- 
+
         $adminTheme = env('ADMIN_THEME', 'adminLte');
         return $dataTable->render('cargo::'.$adminTheme.'.pages.receicers.index', $share_data);
     }
@@ -87,8 +87,8 @@ class ReceiversController extends Controller
         $adminTheme = env('ADMIN_THEME', 'adminLte');
         return view('cargo::'.$adminTheme.'.pages.receicers.create')->with(['branches' => $branches ]);
     }
- 
-    
+
+
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -102,18 +102,21 @@ class ReceiversController extends Controller
             'receiver_mobile' => 'required',
             'country_code' => 'required',
             'reciver_address' => 'required',
+            'document' => 'required',
+            'postal_code' => 'required',
         ]);
-        $data = $request->only([ 'branch_id' , 'user_id', 'name', 'receiver_mobile', 'country_code', 'reciver_address']);
+
+        $data = $request->only([ 'branch_id' , 'user_id', 'name', 'receiver_mobile', 'country_code', 'reciver_address','document','postal_code']);
         $receiver = new Receiver();
         $receiver->fill($data);
         if (!$receiver->save()){
             throw new \Exception();
         }
-        
+
         return redirect()->route('receivers.index')->with(['message_alert' => __('cargo::messages.created')]);
     }
 
-    
+
     /**
      * Show the specified resource.
      * @param int $id
@@ -157,8 +160,16 @@ class ReceiversController extends Controller
             ],
         ]);
         $Receiver = Receiver::findOrFail($id);
+
+        if(auth()->user()->role == 3){
+            $branches = Branch::where('is_archived',0)->where('user_id',auth()->user()->id)->get();
+        }else{
+            $branches = Branch::where('is_archived',0)->get();
+        }
+
+
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return view('cargo::'.$adminTheme.'.pages.receicers.edit')->with(['model' => $Receiver]);
+        return view('cargo::'.$adminTheme.'.pages.receicers.edit')->with(['model' => $Receiver, 'branches' => $branches]);
     }
 
 
@@ -170,12 +181,14 @@ class ReceiversController extends Controller
      */
     public function update(Request $request, $id)
     {
-     
+
         $request->validate([
             'name' => 'required',
             'receiver_mobile' => 'required',
             'country_code' => 'required',
             'reciver_address' => 'required',
+            'document' => 'required',
+            'postal_code' => 'required',
         ]);
 
 
@@ -185,8 +198,8 @@ class ReceiversController extends Controller
 
         $Receiver = Receiver::findOrFail($id);
 
-        $data = $request->only(['name', 'receiver_mobile', 'country_code', 'reciver_address']);
-        
+        $data = $request->only(['name', 'receiver_mobile', 'country_code', 'reciver_address','document','postal_code']);
+
         $Receiver->fill($data);
         if (!$Receiver->save()){
             throw new \Exception();
@@ -206,7 +219,7 @@ class ReceiversController extends Controller
         if (env('DEMO_MODE') == 'On') {
             return redirect()->back()->with(['error_message_alert' => __('view.demo_mode')]);
         }
-    
+
         $Receiver = Receiver::findOrFail($id);
         Receiver::destroy($id);
         return response()->json(['message' => __('cargo::messages.deleted')]);
