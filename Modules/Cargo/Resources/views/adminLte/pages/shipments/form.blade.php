@@ -748,8 +748,12 @@
     </div>
 </div>
 
+<input type="hidden" placeholder="{{ __('cargo::view.order_id') }}" name="Shipment[order_id]"
+class="form-control @error('Shipment.order_id') is-invalid @enderror"
+value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
+
 <div class="row mb-4">
-    <div class="col-md-12">
+    {{-- <div class="col-md-12">
         <div class="form-group">
             <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.order_id') }}</label>
             <input type="text" placeholder="{{ __('cargo::view.order_id') }}" name="Shipment[order_id]"
@@ -766,7 +770,7 @@
                 {{ $message }}
             </div>
         @enderror
-    </div>
+    </div> --}}
     <div class="col-md-12">
         <div class="form-group">
             <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.attachments') }}</label>
@@ -1182,8 +1186,8 @@
 
                         <div class="form-group">
                             <label for="col-form-label fw-bold fs-6">Número de piezas</label>
-                            <input type="number" value="0" class="form-control" id="num_piezas"
-                                name="Shipment[num_piezas]" min="1" value="1">
+                            <input type="number" value="1" class="form-control" id="num_piezas"
+                                name="Shipment[num_piezas]" min="1" >
                         </div>
 
                     </div>
@@ -1530,23 +1534,21 @@
 
 
         // IF Clients Select Not Have Clients
-        @if (auth()->user()->can('create-clients') ||
-                $user_role == $admin ||
-                $user_role == $auth_branch)
+
             $('.select-client').select2().on('select2:open', () => {
                 $(".select2-results:not(:has(a))").append(`<li style='list-style: none; padding: 10px;'><a style="width: 100%" href="{{ route('clients.create') }}?redirect=shipments.create"
                     class="btn btn-primary" >+ {{ __('cargo::view.create_new_client') }}</a>
                     </li>`);
             });
-        @endif
+
         // IF Clients Select Not Have Clients
-        @if ($user_role == $admin || $user_role == $auth_branch)
+
             $('.select-reciver').select2().on('select2:open', () => {
                 $(".select2-results:not(:has(a))").append(`<li style='list-style: none; padding: 10px;'><a style="width: 100%" href="{{ route('receivers.create') }}?redirect=shipments.create"
                     class="btn btn-primary" >+ {{ __('cargo::view.create_new_receiver') }}</a>
                     </li>`);
             });
-        @endif
+
 
         // IF Payments Select Not Have Clients
         @if (auth()->user()->can('payments-settings') || $user_role == $admin)
@@ -2000,10 +2002,10 @@
                 $('.kt_touchspin_weight').TouchSpin({
                     buttondown_class: 'btn btn-secondary',
                     buttonup_class: 'btn btn-secondary',
-
-
                     min: 1,
                     max: 1000000000,
+                    step: 0.01, // Permite incrementos de 0.01
+                    decimals: 2, // Acepta dos decimales
                     stepinterval: 50,
                     maxboostedstep: 10000000,
                     initval: 1,
@@ -2064,6 +2066,8 @@
 
             min: 1,
             max: 1000000000,
+            step: 0.01, // Permite incrementos de 0.01
+            decimals: 2, // Acepta dos decimales
             stepinterval: 50,
             maxboostedstep: 10000000,
             initval: 1,
