@@ -16,7 +16,7 @@ use Modules\Users\Events\UserUpdatedEvent;
 use Modules\Acl\Repositories\AclRepository;
 
 class BranchController extends Controller
-{ 
+{
 
     private $aclRepo;
 
@@ -84,7 +84,7 @@ class BranchController extends Controller
      */
     public function store(BranchRequest $request)
     {
-        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code' ,'responsible_name','national_id','address']);
+        $data = $request->only(['name', 'email','sigla', 'password', 'responsible_mobile', 'country_code' ,'responsible_name','national_id','address']);
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];
@@ -197,7 +197,7 @@ class BranchController extends Controller
 
         $branch = Branch::findOrFail($id);
 
-        $data = $request->only(['name', 'email', 'password', 'responsible_mobile', 'country_code', 'responsible_name','national_id','address']);
+        $data = $request->only(['name', 'email', 'sigla' , 'password', 'responsible_mobile', 'country_code', 'responsible_name','national_id','address']);
 
         $Userdata['name']     = $data['name'];
         $Userdata['email']    = $data['email'];

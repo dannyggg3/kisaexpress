@@ -1,3 +1,6 @@
+
+
+
 @extends('cargo::adminLte.layouts.master')
 
 @section('pageTitle')
@@ -5,7 +8,7 @@
 @endsection
 
 @section('content')
-    
+
     <!--begin::Basic info-->
     <div class="card mb-5 mb-xl-10">
         <!--begin::Card header-->
@@ -23,6 +26,15 @@
             <!--begin::Form-->
             <form id="kt_account_profile_details_form" class="form" action="{{ fr_route('clients.store') }}" method="post" enctype="multipart/form-data">
                 <!--begin::Card body-->
+
+                <input type="hidden" name='redirect_create' value="@php
+                    if (isset($_GET['redirect'])) {
+                        echo $_GET['redirect'];
+                    } else {
+                        echo '';
+                    }
+                @endphp"  >
+
                 <div class="card-body border-top p-9">
                     @include('cargo::adminLte.pages.clients.form', ['typeForm' => 'create'])
                 </div>

@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-    
+
     <!--begin::Basic info-->
     <div class="card mb-5 mb-xl-10">
         <!--begin::Card header-->
@@ -13,7 +13,7 @@
         <div class="card-header">
             <!--begin::Card title-->
             <div class="card-title m-0">
-            
+
             <h3 class="fw-bolder m-0">{{ __('cargo::view.create_new_receiver') }}</h3>
             </div>
             <!--end::Card title-->
@@ -23,6 +23,16 @@
         <div>
             <!--begin::Form-->
             <form id="kt_account_profile_details_form" class="form" action="{{ fr_route('receiver.store') }}" method="post" enctype="multipart/form-data">
+
+                <input type="hidden" name='redirect_create' value="@php
+                if (isset($_GET['redirect'])) {
+                    echo $_GET['redirect'];
+                } else {
+                    echo '';
+                }
+                @endphp"  >
+
+
                 <!--begin::Card body-->
                 <div class="card-body border-top p-9">
                     @include('cargo::adminLte.pages.receicers.form', ['typeForm' => 'create'])

@@ -113,6 +113,12 @@ class ReceiversController extends Controller
             throw new \Exception();
         }
 
+         //redirect
+         if($request->has('redirect_create') && !empty($request->redirect_create) ){
+            return redirect()->route($request->redirect_create)->with(['message_alert' => __('cargo::messages.created'), 'receiver_id' => $receiver->id]);
+        }
+
+
         return redirect()->route('receivers.index')->with(['message_alert' => __('cargo::messages.created')]);
     }
 

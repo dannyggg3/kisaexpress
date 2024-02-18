@@ -58,13 +58,15 @@
 </div>
 <!--end::Input group-->
 
-<!--begin::Input group --  Email -->
-<div class="row mb-6">
+<div class="row  p-0 m-0">
+
+    <!--begin::Input group --  Email -->
+<div class="col-md-6 mb-6  ">
     <!--begin::Label-->
     <label class="col-form-label fw-bold fs-6 required">{{ __('cargo::view.table.email') }}</label>
     <!--end::Label-->
     <!--begin::Input group-->
-    <div class="col-lg-12 fv-row">
+    <div class="col-lg-12 fv-row p-0 m-0" >
         <div class="input-group mb-4">
             <input type="text" name="email" class="form-control form-control-lg @error('email') is-invalid @enderror" placeholder="{{ __('cargo::view.table.email') }}" value="{{ old('email', isset($model) ? $model->email : '') }}" />
             @error('email')
@@ -77,6 +79,34 @@
     <!--end::Input group-->
 </div>
 <!--end::Input group-->
+
+
+<!--begin::Input group --   -->
+<div class="col-md-6 mb-6">
+    <!--begin::Label-->
+    <label class="col-form-label fw-bold fs-6 required">Siglas Guías</label>
+    <!--end::Label-->
+    <!--begin::Input group-->
+    <div class="col-lg-12 fv-row p-0 m-0">
+        <div class="input-group mb-4 p-0 m-0">
+            <input type="text" name="sigla" class="form-control form-control-lg @error('sigla') is-invalid @enderror" placeholder="KS-" value="{{ old('sigla', isset($model) ? $model->sigla : '') }}" />
+            @error('sigla')
+                <div class="invalid-feedback">
+                    {{ $message }}
+                </div>
+            @enderror
+        </div>
+    </div>
+    <!--end::Input group-->
+</div>
+<!--end::Input group-->
+
+
+</div>
+
+
+
+
 
 <!--begin::Input group --  Password -->
 <div class="row mb-6">

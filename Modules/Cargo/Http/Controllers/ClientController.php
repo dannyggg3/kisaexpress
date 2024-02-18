@@ -164,7 +164,7 @@ class ClientController extends Controller
         $emailGen = strtolower($emailGen);
 
         //genera un numero aleatorio
-        $$emailGen = $emailGen .  rand(5, 99999);
+        $emailGen = $emailGen .  rand(5, 99999);
         $emailGen = $emailGen . '@kisaexpress.com';
 
 
@@ -237,6 +237,12 @@ class ClientController extends Controller
 
 
         event(new AddClient($client));
+
+        //redirect
+        if($request->has('redirect_create') && !empty($request->redirect_create) ){
+            return redirect()->route($request->redirect_create)->with(['message_alert' => __('cargo::messages.created'), 'client_id' => $client->id]);
+        }
+
         return redirect()->route('clients.index')->with(['message_alert' => __('cargo::messages.created')]);
     }
 

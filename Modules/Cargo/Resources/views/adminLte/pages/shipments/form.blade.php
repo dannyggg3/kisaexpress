@@ -1,6 +1,7 @@
 @csrf
 
 
+
 @php
     $user_role = auth()->user()->role;
     $admin = 1;
@@ -291,6 +292,7 @@
                         <option value="{{ $client->id }}" data-phone="{{ $client->responsible_mobile }}"
                             data-country="{{ $client->country_code }}"
                             {{ old('Shipment.client_id') == $client->id ? 'selected' : '' }}
+                            @if($clientId == $client->id) selected @endif
                             @if ($typeForm == 'edit') {{ $model->client_id == $client->id ? 'selected' : '' }} @endif>
                             {{  $client->national_id . ' - ' .$client->name }}</option>
                     @endforeach
@@ -472,6 +474,7 @@
                         <option value="{{ $client->name }}" data-phone="{{ $client->receiver_mobile }}"
                             data-country="{{ $client->country_code }}" data-address="{{ $client->reciver_address }}"
                             {{ old('Shipment.reciver_name') == $client->name ? 'selected' : '' }}
+                            @if ($receiverId == $client->id) selected @endif
                             @if ($typeForm == 'edit') {{ $model->reciver_name == $client->name ? 'selected' : '' }} @endif>
                             {{ $client->document .' - '.  $client->name }}</option>
                     @endforeach
@@ -1064,6 +1067,7 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                         </div>
                     </div>
 
+                    <input type="hidden" id="min_libras_v">
 
                     <div class="col-md-12">
                         <div class="form-group">
@@ -1287,38 +1291,43 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                     </button>
                 </div>
                 <div class="text-left modal-body">
+
                     <div class="row">
-                        @if ($is_def_mile_or_fees == '2')
-                            <div class="col-6">{{ __('cargo::view.shipping_cost') }} :</div>
-                            <div class="col-6" id="shipping_cost"></div>
-                        @elseif($is_def_mile_or_fees == '1')
-                            <div class="col-6">{{ __('cargo::view.mile_cost') }} :</div>
-                            <div class="col-6" id="mile_cost"></div>
-                        @endif
+                        <div class="col-6">Subtotal :</div>
+                        <div class="col-6" id="t_subtotal"></div>
                     </div>
                     <div class="row">
-                        <div class="col-6">{{ __('cargo::view.tax_duty') }} :</div>
-                        <div class="col-6" id="tax_duty"></div>
+                        <div class="col-6">Iva :</div>
+                        <div class="col-6" id="t_iva"></div>
                     </div>
                     <div class="row">
-                        <div class="col-6">{{ __('cargo::view.insurance') }} :</div>
-                        <div class="col-6" id="insurance"></div>
+                        <div class="col-6">Cargo por guía :</div>
+                        <div class="col-6" id="t_cargo_guia"></div>
                     </div>
                     <div class="row">
-                        @if (Modules\Cargo\Entities\ShipmentSetting::getVal('is_def_mile_or_fees') == '2')
-                            <div class="col-6">{{ __('cargo::view.return_cost') }} :</div>
-                            <div class="col-6" id="return_cost"></div>
-                        @elseif(Modules\Cargo\Entities\ShipmentSetting::getVal('is_def_mile_or_fees') == '1')
-                            <div class="col-6">{{ __('cargo::view.return_mile_cost') }} :</div>
-                            <div class="col-6" id="return_mile_cost"></div>
-                        @endif
+                        <div class="col-6">Impuestos :</div>
+                        <div class="col-6" id="t_impuestos"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">Otros :</div>
+                        <div class="col-6" id="t_otros"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">Valor declarado (FOB) :</div>
+                        <div class="col-6" id="t_valor_declarado"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">Cargo por seguro :</div>
+                        <div class="col-6" id="t_cargo_seguro"></div>
                     </div>
                     <hr>
                     <div class="row">
-                        <div class="col-6">{{ __('cargo::view.total_cost') }} :</div>
-                        <div class="col-6" id="total_cost"></div>
-
+                        <div class="col-6">TOTAL :</div>
+                        <div class="col-6" id="t_total"></div>
                     </div>
+
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
@@ -1400,6 +1409,7 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
 
     <script>
+
         // Map Address For Receiver
         $('.address-receiver').each(function() {
             var address = $(this);
@@ -1592,6 +1602,7 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
         // Ajax Get Client Addresses By Id
         function getClientAddresses(client_id) {
+
             var id = client_id;
 
             $.get("{{ route('ajax-get-client-addresses-ajax') }}?client_id=" + id, function(data) {
@@ -2118,60 +2129,41 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
         }
 
         function get_estimation_cost() {
-            var total_weight = document.getElementById('kt_touchspin_4').value;
-            var select_packages = document.getElementsByClassName('package-type-select');
 
-            var from_country_id = document.getElementsByName("Shipment[from_country_id]")[0].value;
-            var to_country_id = document.getElementsByName("Shipment[to_country_id]")[0].value;
-            var from_state_id = document.getElementsByName("Shipment[from_state_id]")[0].value;
-            var to_state_id = document.getElementsByName("Shipment[to_state_id]")[0].value;
-            var from_area_id = document.getElementsByName("Shipment[from_area_id]")[0].value;
-            var to_area_id = document.getElementsByName("Shipment[to_area_id]")[0].value;
-            @if ($user_role == $auth_client)
-                var client_id = {{ $userClient->id }};
-            @else
-                var client_id = document.getElementById("client-id").value;
-                console.log(client_id);
-            @endif
+            var total=document.getElementsByName("Shipment[amount_to_be_collected]")[0].value;
 
-            var package_ids = [];
-            for (let index = 0; index < select_packages.length; index++) {
-                if (select_packages[index].value) {
-                    package_ids[index] = new Object();
-                    package_ids[index]["package_id"] = select_packages[index].value;
-                } else {
-                    Swal.fire("{{ __('cargo::view.please_select_package_type') }}" + (index + 1), "", "error");
-                    return 0;
-                }
+            if(total == "" || total <= 0){
+                Swal.fire("{{ __('cargo::view.error') }}", "Debe ingresar el valor total", "error");
+                return;
             }
 
-            var request_data = {
-                _token: '{{ csrf_token() }}',
+            //num_piezas
+            var num_piezas = document.getElementById("num_piezas").value;
+            if(  num_piezas == "" || num_piezas == 0){
+                Swal.fire("{{ __('cargo::view.error') }}", "Debe ingresar el número de piezas", "error");
+                return;
+            }
 
-                package_ids: package_ids,
-                total_weight: total_weight,
-                from_country_id: from_country_id,
-                to_country_id: to_country_id,
-                from_state_id: from_state_id,
-                to_state_id: to_state_id,
-                from_area_id: from_area_id,
-                to_area_id: to_area_id,
-                client_id: client_id,
-            };
-            $.post('{{ route('shipments.get-estimation-cost') }}', request_data, function(response) {
+            var minLibras= document.getElementById("min_libras_v").value;
+            var libras = document.getElementById("peso_lbs").value;
 
-                if ({{ $is_def_mile_or_fees }} == '2') {
-                    document.getElementById("shipping_cost").innerHTML = response.shipping_cost;
-                    document.getElementById("return_cost").innerHTML = response.return_cost;
-                } else if ({{ $is_def_mile_or_fees }} == '1') {
-                    document.getElementById("mile_cost").innerHTML = response.shipping_cost;
-                    document.getElementById("return_mile_cost").innerHTML = response.return_cost;
-                }
-                document.getElementById("tax_duty").innerHTML = response.tax;
-                document.getElementById("insurance").innerHTML = response.insurance;
-                document.getElementById("total_cost").innerHTML = response.total_cost;
-                document.getElementById('modal_open').click();
-            });
+
+            if( minLibras > libras){
+                Swal.fire("{{ __('cargo::view.error') }}", "El peso debe ser mayor o igual a "+minLibras+" Lbs", "error");
+                return;
+            }
+
+
+            document.getElementById("t_subtotal").innerHTML= document.getElementById("subtotal").value;
+            document.getElementById("t_iva").innerHTML= document.getElementById("iva").value;
+            document.getElementById("t_cargo_guia").innerHTML= document.getElementById("cargo_guia").value;
+            document.getElementById("t_impuestos").innerHTML= document.getElementById("impuestos").value;
+            document.getElementById("t_otros").innerHTML= document.getElementById("otros").value;
+            document.getElementById("t_valor_declarado").innerHTML= document.getElementById("fob").value;
+            document.getElementById("t_cargo_seguro").innerHTML= document.getElementById("cargo_seguro").value;
+            document.getElementById("t_total").innerHTML= document.getElementsByName("Shipment[amount_to_be_collected]")[0].value
+            document.getElementById('modal_open').click();
+
         }
 
         $(function() {
@@ -2335,6 +2327,8 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                             " $ x Libra | Min = " + response.min_pound + " Lbs";
                         var peso = document.getElementsByName("Shipment[total_weight]")[0].value;
 
+                        document.getElementById("min_libras_v").value = response.min_pound;
+
                         //peso a kg
                         var kgs = parseFloat(peso) / 2.2046;
                         document.getElementById("peso_lbs").value = peso;
@@ -2479,5 +2473,11 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
         }
 
         $('.address').filter(`[data-reflection="${type}"]`).val(iti.getSelectedCountryData().dialCode);
+    </script>
+
+    <script>
+        @if(isset($clientId) && $clientId)
+            getClientAddresses({{ $clientId }});
+        @endif
     </script>
 @endpush

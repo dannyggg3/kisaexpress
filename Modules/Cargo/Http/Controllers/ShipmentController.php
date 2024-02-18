@@ -106,7 +106,25 @@ class ShipmentController extends Controller
         ]);
 
         $adminTheme = env('ADMIN_THEME', 'adminLte');
-        return view('cargo::' . $adminTheme . '.pages.shipments.create');
+
+         // Acceder a los datos pasados con `with` en la sesións
+            $clientId = session('client_id');
+
+            if ($clientId) {
+                $clientId = $clientId;
+            } else {
+                $clientId = null;
+            }
+
+
+            $receiverId = session('receiver_id');
+            if ($receiverId) {
+                $receiverId = $receiverId;
+            } else {
+                $receiverId = null;
+            }
+
+        return view('cargo::' . $adminTheme . '.pages.shipments.create', compact('clientId', 'receiverId'));
     }
 
     /**
@@ -282,6 +300,8 @@ class ShipmentController extends Controller
             return response()->json(['message' => new \Exception()]);
         }
 
+        $branchCode=Branch::where( 'id', $request->Shipment['branch_id'])->first();
+
         if (ShipmentSetting::getVal('def_shipment_code_type') == 'random') {
             $barcode = ShipmentPRNG::get();
         } else {
@@ -289,11 +309,12 @@ class ShipmentController extends Controller
             for ($n = 0; $n < ShipmentSetting::getVal('shipment_code_count'); $n++) {
                 $code .= '0';
             }
-            $code       =   substr($code, 0, -strlen($model->id));
-            $barcode    =   $code . $model->id;
+            $code       =   substr($code, 0, -strlen($branchCode->sequential));
+            $barcode    =   $code . $branchCode->sequential;
         }
+
         $model->barcode = $barcode;
-        $model->code = ShipmentSetting::getVal('shipment_prefix') . $barcode;
+        $model->code = ShipmentSetting::getVal('shipment_prefix') . $branchCode->sigla. $barcode;
 
         if (auth()->user() && auth()->user()->role == 4) { // IF IN AUTH USER == CLIENT
             $client = Client::where('user_id', auth()->user()->id)->first();
@@ -370,6 +391,10 @@ class ShipmentController extends Controller
                 }
             }
         }
+
+        $branchCode->sequential = $branchCode->sequential + 1;
+        $branchCode->save();
+
 
         if (isset($token)) {
             $message = 'Shipment added successfully';

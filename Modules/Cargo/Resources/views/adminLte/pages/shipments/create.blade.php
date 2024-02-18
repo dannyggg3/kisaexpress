@@ -1,11 +1,15 @@
+
+
 @extends('cargo::adminLte.layouts.master')
 
 @section('pageTitle')
     {{ __('cargo::view.create_new_shipment') }}
 @endsection
 
+
+
 @section('content')
-    
+
     <!--begin::Basic info-->
     <div class="card mb-5 mb-xl-10">
         <!--begin::Card header-->
@@ -45,6 +49,6 @@
 {{-- Inject Scripts --}}
 @push('js-component')
 <script>
-    
+
 </script>
 @endpush
