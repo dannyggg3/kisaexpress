@@ -55,6 +55,19 @@
     }
 
     $paymentSettings = resolve(\Modules\Payments\Entities\PaymentSetting::class)->toArray();
+
+    $package_id=0;
+
+    if($typeForm == 'edit'){
+
+        $package_id  =  Modules\Cargo\Entities\PackageShipment::where('shipment_id', $model->id)->first()->package_id;
+
+        $costos=  Modules\Cargo\Entities\Shipment::where('id',$model->id)->first();
+        //dd($costos);
+
+
+    }
+
 @endphp
 <div class="card-header">
     <h5 class="mb-0 h6">{{ __('cargo::view.shipment_info') }}</h5>
@@ -292,7 +305,7 @@
                         <option value="{{ $client->id }}" data-phone="{{ $client->responsible_mobile }}"
                             data-country="{{ $client->country_code }}"
                             {{ old('Shipment.client_id') == $client->id ? 'selected' : '' }}
-                            @if($clientId == $client->id) selected @endif
+                            @if($clientId??'' == $client->id) selected @endif
                             @if ($typeForm == 'edit') {{ $model->client_id == $client->id ? 'selected' : '' }} @endif>
                             {{  $client->national_id . ' - ' .$client->name }}</option>
                     @endforeach
@@ -474,7 +487,7 @@
                         <option value="{{ $client->name }}" data-phone="{{ $client->receiver_mobile }}"
                             data-country="{{ $client->country_code }}" data-address="{{ $client->reciver_address }}"
                             {{ old('Shipment.reciver_name') == $client->name ? 'selected' : '' }}
-                            @if ($receiverId == $client->id) selected @endif
+                            @if ($receiverId ?? '' == $client->id) selected @endif
                             @if ($typeForm == 'edit') {{ $model->reciver_name == $client->name ? 'selected' : '' }} @endif>
                             {{ $client->document .' - '.  $client->name }}</option>
                     @endforeach
@@ -793,11 +806,12 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
     <div class="row" id="">
         <h2 class="text-left">{{ __('cargo::view.package_info') }}</h2>
         <div data-repeater-list="Package" class="col-lg-12">
+            <input type="hidden" value="{{ route('packages.get-package') }}" id="urlGetInput">
+
             @if ($typeForm == 'create')
                 <div data-repeater-item class="row align-items-center"
                     style="margin-top: 15px;padding-bottom: 15px;padding-top: 15px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;">
 
-                    <input type="hidden" value="{{ route('packages.get-package') }}" id="urlGetInput">
 
                     <div class="col-md-3">
                         <label
@@ -910,12 +924,27 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                             </select>
                             <div class="mb-2 d-md-none"></div>
                         </div>
+
+
+                        <div class="col-md-3">
+
+                            <label class="col-form-label fw-bold fs-6 required">Valor declarado (FOB)</label>
+                            <input type="number"  placeholder="Valor declarado (FOB)"
+                                class="form-control" step="0.01" name="fob" value="{{ $pack->fob }}"
+                                onchange="calcularTotales()"
+                                >
+                            <div class="mb-2 d-md-none"></div>
+                        </div>
+
+
                         <div class="col-md-3">
                             <label class="col-form-label fw-bold fs-6">{{ __('cargo::view.description') }}</label>
                             <input type="text" placeholder="{{ __('cargo::view.description') }}"
                                 class="form-control" name="description" value="{{ $pack->description }}">
                             <div class="mb-2 d-md-none"></div>
                         </div>
+
+
                         <div class="col-md-3">
 
                             <label
@@ -933,8 +962,8 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                                 class="col-form-label fw-bold fs-6 required">{{ __('cargo::view.weight') }}</label>
 
                             <input type="number" min="1" placeholder="{{ __('cargo::view.weight') }}"
-                                name="weight" class="form-control weight-listener kt_touchspin_weight"
-                                onchange="calcTotalWeight()" value="{{ $pack->qty }}" />
+                                name="weight" step="0.01" class="form-control weight-listener kt_touchspin_weight"
+                                onchange="calcTotalWeight()" value="{{ $pack->weight }}" />
                             <div class="mb-2 d-md-none"></div>
 
                         </div>
@@ -990,7 +1019,27 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
     <h2 class="text-left">Totales</h2>
     <hr>
     @if ($typeForm == 'edit')
-        <div class="row">
+
+    <input id="kt_touchspin_2" type="hidden" @if ($user_role == $auth_client) disabled @endif
+    class="form-control" value="{{ old('Shipment.tax', isset($model) ? $model->tax : '') }}"
+    name="Shipment[tax]" />
+
+    <input id="kt_touchspin_2_2" type="hidden" @if ($user_role == $auth_client) disabled @endif
+                        class="form-control"
+                        value="{{ old('Shipment.insurance', isset($model) ? $model->insurance : '') }}"
+                        name="Shipment[insurance]" />
+
+                        <input id="kt_touchspin_3_shipping_cost" type="hidden"
+                        @if ($user_role == $auth_client) disabled @endif class="form-control"
+                        value="{{ old('Shipment.shipping_cost', isset($model) ? $model->shipping_cost : '') }}"
+                        name="Shipment[shipping_cost]" />
+
+                        <input id="kt_touchspin_3_3" type="hidden" @if ($user_role == $auth_client) disabled @endif
+                        class="form-control"
+                        value="{{ old('Shipment.return_cost', isset($model) ? $model->return_cost : '') }}"
+                        name="Shipment[return_cost]" />
+
+        {{-- <div class="row">
             <div class="col-md-6">
                 <div class="form-group mb-4">
                     <label>{{ __('cargo::view.tax_duty') }}:</label>
@@ -1034,11 +1083,11 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                         name="Shipment[return_cost]" />
                 </div>
             </div>
-        </div>
-        <hr>
+        </div> --}}
+        {{-- <hr> --}}
     @endif
 
-    @if ($typeForm == 'create')
+    @if ( $typeForm == 'edit' || $typeForm == 'create')
         <div class="row" id="div_totales">
             <div class="col-md-4">
 
@@ -1912,6 +1961,7 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
 
                     const element = data[index];
+
                     var old_package = {{ old('Package[0][package_id]') ? old('Package[0][package_id]') : 'null' }};
                     if (old_package == element['id']) {
                         $('select[name ="Package[0][package_id]"]').append('<option selected value="' + element['id'] + '">' +
@@ -1919,6 +1969,12 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                     } else {
                         $('select[name ="Package[0][package_id]"]').append('<option value="' + element['id'] + '">' + nameEs + '</option>');
                     }
+
+                    @if($typeForm == 'edit')
+                        var idType = {{ $package_id }};
+                        var selectType= document.getElementsByName('Package[0][package_id]')[0];
+                        selectType.value = idType;
+                    @endif
                 }
 
             });
@@ -2049,28 +2105,28 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
             }, 500);
         });
 
-        $('#kt_touchspin_2, #kt_touchspin_2_2').TouchSpin({
-            buttondown_class: 'btn btn-secondary',
-            buttonup_class: 'btn btn-secondary',
+        // $('#kt_touchspin_2, #kt_touchspin_2_2').TouchSpin({
+        //     buttondown_class: 'btn btn-secondary',
+        //     buttonup_class: 'btn btn-secondary',
 
-            min: -1000000000,
-            max: 1000000000,
-            stepinterval: 50,
-            maxboostedstep: 10000000,
-            prefix: '%'
-        });
-        $('#kt_touchspin_3, #kt_touchspin_3_shipping_cost, #kt_touchspin_3_3').TouchSpin({
-            buttondown_class: 'btn btn-secondary',
-            buttonup_class: 'btn btn-secondary',
+        //     min: -1000000000,
+        //     max: 1000000000,
+        //     stepinterval: 50,
+        //     maxboostedstep: 10000000,
+        //     prefix: '%'
+        // });
+        // $('#kt_touchspin_3, #kt_touchspin_3_shipping_cost, #kt_touchspin_3_3').TouchSpin({
+        //     buttondown_class: 'btn btn-secondary',
+        //     buttonup_class: 'btn btn-secondary',
 
-            min: 0,
-            max: 1000000000,
-            stepinterval: 50,
-            maxboostedstep: 10000000,
-            step: 0.001,
-            decimals: 3,
-            prefix: '$'
-        });
+        //     min: 0,
+        //     max: 1000000000,
+        //     stepinterval: 50,
+        //     maxboostedstep: 10000000,
+        //     step: 0.001,
+        //     decimals: 3,
+        //     prefix: '$'
+        // });
         $('.kt_touchspin_weight').TouchSpin({
             buttondown_class: 'btn btn-secondary',
             buttonup_class: 'btn btn-secondary',
@@ -2129,6 +2185,12 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
         }
 
         function get_estimation_cost() {
+
+            var selectType= document.getElementsByName('Package[0][package_id]')[0];
+            if( selectType.value == "" || selectType.value == null){
+                Swal.fire("{{ __('cargo::view.error') }}", "Debe seleccionar un tipo de paquete", "error");
+                return;
+            }
 
             var total=document.getElementsByName("Shipment[amount_to_be_collected]")[0].value;
 
@@ -2316,6 +2378,8 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
         function getdataType(idType = 1) {
 
+            console.log(idType, "idType");
+
             try {
                 var id = idType;
                 var url = document.getElementById("urlGetInput").value;
@@ -2381,6 +2445,8 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                     Swal.fire("{{ __('cargo::view.please_enter_all_reqired_fields') }}", "", "error");
                 });
             } catch (error) {
+
+                console.log(error, "error getdataType");
 
                 document.getElementById("total_pagar").innerHTML = "0.00 $";
 
@@ -2458,26 +2524,36 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
                 document.getElementsByName("Shipment[amount_to_be_collected]")[0].value = total.toFixed(2);
 
             } catch (error) {
-
-
-
                 document.getElementById("total_pagar").innerHTML = "0.00 $";
-
-
             }
-
-
-
-
-
         }
 
-        $('.address').filter(`[data-reflection="${type}"]`).val(iti.getSelectedCountryData().dialCode);
+        //$('.address').filter(`[data-reflection="${type}"]`).val(iti.getSelectedCountryData().dialCode);
     </script>
 
     <script>
+
         @if(isset($clientId) && $clientId)
             getClientAddresses({{ $clientId }});
         @endif
+
     </script>
+
+<script>
+
+    @if($typeForm == 'edit')
+        changeCountryToPackager({{ $model->to_country_id }});
+    @endif
+
+</script>
+
+<script>
+    @if($typeForm == 'edit')
+        getdataType({{ $package_id }});
+    @endif
+</script>
+
+
+
+
 @endpush

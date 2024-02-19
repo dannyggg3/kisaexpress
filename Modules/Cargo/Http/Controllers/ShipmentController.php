@@ -523,7 +523,42 @@ class ShipmentController extends Controller
             'Shipment.insurance'     => 'nullable',
             'Shipment.shipping_cost' => 'nullable',
             'Shipment.return_cost'   => 'nullable',
+            'Shipment.cost_libra'     => 'nullable',
+            'Shipment.cargo_libra'     => 'nullable',
+            'Shipment.descuento_por'     => 'nullable',
+            'Shipment.subtotal'     => 'nullable',
+            'Shipment.iva'     => 'nullable',
+            'Shipment.iva_por'     => 'nullable',
+            'Shipment.cargo_guia'     => 'nullable',
+            'Shipment.impuestos'     => 'nullable',
+            'Shipment.otros'    => 'nullable',
+            'Shipment.fob_v'     => 'nullable',
+            'Shipment.cargo_seguro'     => 'nullable',
+            'Shipment.cargo_domicilio'     => 'nullable',
+            'Shipment.num_piezas'     => 'nullable',
+            'Shipment.total_final'     => 'nullable',
         ]);
+
+         //crear un json de un objeto
+
+         $resp=array(
+            "cost_libra" => $request->Shipment['cost_libra'],
+            "cargo_libra" => $request->Shipment['cargo_libra'],
+            "descuento_por" => $request->Shipment['descuento_por'],
+            "subtotal" => $request->Shipment['subtotal'],
+            "iva" => $request->Shipment['iva'],
+            "iva_por" => $request->Shipment['iva_por'],
+            "cargo_guia" => $request->Shipment['cargo_guia'],
+            "impuestos" => $request->Shipment['impuestos'],
+            "otros" => $request->Shipment['otros'],
+            "fob_v" => $request->Shipment['fob_v'],
+            "cargo_seguro" => $request->Shipment['cargo_seguro'],
+            "cargo_domicilio" => $request->Shipment['cargo_domicilio'],
+            "num_piezas" => $request->Shipment['num_piezas'],
+            "total_final" => $request->Shipment['total_final']
+        );
+
+
 
 
 
@@ -536,9 +571,18 @@ class ShipmentController extends Controller
 
             $model->fill($costs);
 
+            $model->price_package= json_encode($resp);
+
+              //agregar costos
+            $model->tax =(float)$resp['iva'] + (float)$resp['cargo_guia'] + (float)$resp['impuestos'] + (float)$resp['otros'];
+            $model->insurance= (float)$resp['cargo_seguro'] + (float)$resp['cargo_domicilio'];
+            $model->shipping_cost=$resp['total_final'];
+
             if (!$model->save()) {
                 throw new \Exception();
             }
+
+            //dd($_POST['Package']);
 
             foreach (PackageShipment::where('shipment_id', $model->id)->get() as $pack) {
                 $pack->delete();
