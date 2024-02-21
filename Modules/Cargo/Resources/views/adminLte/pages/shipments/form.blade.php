@@ -2210,10 +2210,10 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
             var libras = document.getElementById("peso_lbs").value;
 
 
-            if( minLibras > libras){
-                Swal.fire("{{ __('cargo::view.error') }}", "El peso debe ser mayor o igual a "+minLibras+" Lbs", "error");
-                return;
-            }
+            // if( minLibras > libras){
+            //     Swal.fire("{{ __('cargo::view.error') }}", "El peso debe ser mayor o igual a "+minLibras+" Lbs", "error");
+            //     return;
+            // }
 
 
             document.getElementById("t_subtotal").innerHTML= document.getElementById("subtotal").value;
@@ -2393,6 +2393,10 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
                         document.getElementById("min_libras_v").value = response.min_pound;
 
+
+                        document.getElementById("impuestos").value = response.impuestos_fijos;
+                        document.getElementById("otros").value = response.otros_cargos;
+
                         //peso a kg
                         var kgs = parseFloat(peso) / 2.2046;
                         document.getElementById("peso_lbs").value = peso;
@@ -2418,8 +2422,7 @@ value="{{ old('Shipment.order_id', isset($model) ? $model->order_id : '') }}" />
 
                         document.getElementById("cargo_guia").value = response.guide_cut;
 
-                        document.getElementById("impuestos").value = 0.00;
-                        document.getElementById("otros").value = 0.00;
+
 
 
                         var fob = document.getElementsByName("Package[0][fob]")[0].value;

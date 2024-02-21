@@ -29,9 +29,10 @@
     $client_address = Modules\Cargo\Entities\ClientAddress::with('country','area','state')->where('client_id', $shipment->client_id)->first();
 
 
+    //dd($shipment->reciver_name);
     //recive to uupoercase
     $reciver = Modules\Cargo\Entities\Receiver::where('name', $shipment->reciver_name)
-    ->where('reciver_address', $shipment->reciver_address)
+    //->where('reciver_address', $shipment->reciver_address)
     ->first();
     // "id" => 1
     // "user_id" => 1
@@ -58,6 +59,7 @@
 
 
 
+   $datos=$state_to->name.' - '.$area->address.' - '.$area->postal_code;
 
 
 @endphp
@@ -154,7 +156,7 @@
                     <p style="position:absolute;top:823px;left:43px;white-space:nowrap" class="ft03">Identificación:&#160;{{$client->national_id}}</p>
                     <p style="position:absolute;top:844px;left:43px;white-space:nowrap" class="ft03">Ciudad:&#160;{{$state->name}}</p>
                     <p style="position:absolute;top:866px;left:43px;white-space:nowrap" class="ft03">Dirección:&#160;{{$client_address->address}}</p>
-                    <p style="position:absolute;top:887px;left:43px;white-space:nowrap" class="ft03">Zip:&#160;{{$client_address->area->postal_code}}</p>
+                    <p style="position:absolute;top:887px;left:43px;white-space:nowrap" class="ft03">Zip:&#160;{{$client_address->area->postal_code ?? ""}}</p>
                     <p style="position:absolute;top:908px;left:43px;white-space:nowrap" class="ft03">Teléfonos:&#160;{{$client->country_code.' '.$client->responsible_mobile}}</p>
                     <p style="position:absolute;top:902px;left:296px;white-space:nowrap" class="ft00">&#160;</p>
                     <p style="position:absolute;top:742px;left:380px;white-space:nowrap" class="ft02"><b>Destino</b></p>
@@ -178,8 +180,7 @@
                     <p style="position:absolute;top:962px;left:448px;white-space:nowrap" class="ft03">{{$costos['fob_v']}}</p>
                     <p style="position:absolute;top:997px;left:43px;white-space:nowrap" class="ft03">Agencia Origen:&#160;{{$agency->name}}</p>
                     <p style="position:absolute;top:1019px;left:43px;white-space:nowrap" class="ft03">Agencia Destino:&#160;{{$area->name}}</p>
-                    <p style="position:absolute;top:1040px;left:43px;white-space:nowrap" class="ft03">Ciudad Destino:&#160;{{$state_to->name.' - '.$area->address.' - '.$area->postal_code}}</p>
-
+                    <p style="position:absolute;top:1040px;left:43px;white-space:nowrap" class="ft03">Ciudad Destino:&#160;{{$datos}}</p>
                     <p style="position:absolute;top:1071px;left:43px;white-space:nowrap" class="ft03">Teléfonos:&#160;{{$area->phone}}</p>
                     <p style="position:absolute;top:1093px;left:43px;white-space:nowrap" class="ft03">Contenido:&#160;{{$shipment_package->description}}</p>
                     <p style="position:absolute;top:1086px;left:409px;white-space:nowrap" class="ft00">&#160;</p>
