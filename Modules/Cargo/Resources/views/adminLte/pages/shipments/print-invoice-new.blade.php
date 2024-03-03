@@ -139,17 +139,17 @@
                     <p style="position:absolute;top:645px;left:296px;white-space:nowrap" class="ft00">&#160;</p>
                     @if($shipment->barcode != null)
                     @php
-                        echo '<img style="position:absolute;top:666px;left:390px;white-space:nowrap" class="ft08" src="data:image/png;base64,' . $d->getBarcodePNG($shipment->code, "C128") . '" alt="barcode"   />';
+                        echo '<img style="position:absolute;top:666px;left:290px;white-space:nowrap" class="ft08" src="data:image/png;base64,' . $d->getBarcodePNG($shipment->code, "C128") . '" alt="barcode"   />';
                     @endphp
                 @endif
 
-                    <p style="position:absolute;top:610px;left:138px;white-space:nowrap" class="ft03">-----------------------------------------</p>
-                    <p style="position:absolute;top:617px;left:180px;white-space:nowrap" class="ft03">Firma cliente</p>
+                    <p style="position:absolute;top:604px;left:138px;white-space:nowrap" class="ft03">-----------------------------------------</p>
+                    <p style="position:absolute;top:611px;left:180px;white-space:nowrap" class="ft03">Firma cliente</p>
 
-                    <p style="position:absolute;top:610px;left:738px;white-space:nowrap" class="ft03">-----------------------------------------</p>
-                    <p style="position:absolute;top:617px;left:780px;white-space:nowrap" class="ft03">Firma agente</p>
+                    <p style="position:absolute;top:604px;left:738px;white-space:nowrap" class="ft03">-----------------------------------------</p>
+                    <p style="position:absolute;top:615px;left:780px;white-space:nowrap" class="ft03">Firma agente</p>
 
-                    <p style="position:absolute;top:700px;left:470px;white-space:nowrap" class="ft00">{{$shipment->code}}</p>
+                    <p style="position:absolute;top:700px;left:370px;white-space:nowrap" class="ft00">{{$shipment->code}}</p>
                     <p style="position:absolute;top:742px;left:43px;white-space:nowrap" class="ft02"><b>Origen</b></p>
                     <p style="position:absolute;top:780px;left:43px;white-space:nowrap" class="ft03">País:&#160;{{$country->name}}</p>
                     <p style="position:absolute;top:801px;left:43px;white-space:nowrap" class="ft03">Remitente:&#160;{{$client->name}}</p>
@@ -231,10 +231,10 @@ p {margin: 0; padding: 0;
     font-size: 10px;s
     }	.ft00{font-size:18px;font-family:AAAAAA+Tahoma;color:#000000;}
 	.ft01{font-size:21px;font-family:BAAAAA+Tahoma;color:#000000;}
-	.ft02{font-size:12px;font-family:BAAAAA+Tahoma;color:#000000;}
-	.ft03{font-size:11px;font-family:AAAAAA+Tahoma;color:#000000;}
+	.ft02{font-size:14px;font-family:BAAAAA+Tahoma;color:#000000;}
+	.ft03{font-size:14px;font-family:AAAAAA+Tahoma;color:#000000;}
 	.ft04{font-size:18px;font-family:BAAAAA+Tahoma;color:#000000;}
-	.ft05{font-size:11px;font-family:BAAAAA+Tahoma;color:#000000;}
+	.ft05{font-size:14px;font-family:BAAAAA+Tahoma;color:#000000;}
 	.ft06{font-size:36px;font-family:BAAAAA+Tahoma;color:#000000;}
 	.ft07{font-size:15px;font-family:CAAAAA+FontAwesome5FreeSolid;color:#ababab;}
 	.ft08{font-size:15px;font-family:DAAAAA+ArialMT;color:#ababab;}

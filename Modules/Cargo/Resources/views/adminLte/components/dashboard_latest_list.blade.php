@@ -74,8 +74,8 @@
                                     <td>{{ ($shipment->branch->name) ?? 'No Branch Name'}}</td>
                                 @endif
                             @endif
-                            
-                            <td>{{format_price($shipment->tax + $shipment->shipping_cost + $shipment->insurance) }}</td>
+
+                            <td>{{format_price($shipment->shipping_cost ) }}</td>
                             <td>{{$shipment->payment_method_id}}</td>
                             <td>{{$shipment->shipping_date}}</td>
 
@@ -187,7 +187,7 @@
                                             <td>{{ ($shipment->branch->name) ?? 'No Branch Name'}}</td>
                                         @endif
                                     @endif
-                                    
+
                                     <td>{{format_price($shipment->tax + $shipment->shipping_cost + $shipment->insurance) }}</td>
                                     <td>{{$shipment->payment_method_id}}</td>
                                     <td>{{$shipment->shipping_date}}</td>
