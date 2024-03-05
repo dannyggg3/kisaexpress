@@ -207,6 +207,9 @@ if (\Illuminate\Support\Facades\Schema::hasTable('translations') && check_module
 
                     // Shipment Routes
                     Route::get('report', 'ShipmentController@shipmentsReport')->name('shipments.report');
+
+                    Route::get('report-agencia', 'ReporteAgencia@render')->name('shipments.report.agencia');
+
                     Route::get('generate-token', 'ShipmentController@ajaxGgenerateToken')->name('shipments.generate-token');
                     Route::delete('/shipments-multi-destroy', 'ShipmentController@multiDestroy')->name('shipments.multi-destroy');
                     Route::resource('shipments', 'ShipmentController');
@@ -492,6 +495,8 @@ if (\Illuminate\Support\Facades\Schema::hasTable('translations') && check_module
 
             // Shipment Routes
             Route::get('report', 'ShipmentController@shipmentsReport')->name('shipments.report');
+            Route::view('report-agencia', 'Modules/Cargo/Resources/views/adminLte/pages/shipments/report.blade.php')->name('shipments.report.agencia');
+
             Route::get('generate-token', 'ShipmentController@ajaxGgenerateToken')->name('shipments.generate-token');
             Route::delete('/shipments-multi-destroy', 'ShipmentController@multiDestroy')->name('shipments.multi-destroy');
             Route::resource('shipments', 'ShipmentController');

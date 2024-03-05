@@ -4,6 +4,7 @@ namespace Modules\Cargo\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Livewire;
 
 class CargoServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,8 @@ class CargoServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+
+        Livewire::component('report-table-componente', \Modules\Cargo\Http\Controllers\ReporteAgenciaComponent::class);
 
         $adminTheme = env('ADMIN_THEME', 'adminLte');
 
